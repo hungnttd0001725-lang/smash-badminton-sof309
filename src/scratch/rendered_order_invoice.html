@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hóa Đơn Bán Hàng HD000001 - BADMINTONSHOP</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%B8%3C/text%3E%3C/svg%3E" />
+    
+    <!-- Bootstrap 5.3.3 CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --primary-dark: #1e293b;
+            --brand-green: #059669;
+            --brand-green-hover: #047857;
+            --brand-green-light: #ecfdf5;
+            --brand-gold: #d97706;
+            --text-heading: #0f172a;
+            --text-body: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --border-light: #e2e8f0;
+            --surface-bg: #f8fafc;
+            --accent-red: #dc2626;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            background-image: 
+                radial-gradient(#cbd5e1 1.2px, transparent 1.2px),
+                linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            background-size: 24px 24px, 100% 100%;
+            background-attachment: fixed;
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            color: var(--text-body);
+            padding: 30px 16px 60px 16px;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            min-height: 100vh;
+        }
+
+        .font-heading { font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Floating Action Bar */
+        .action-bar-wrap {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto 28px auto;
+        }
+
+        .action-bar {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 99px;
+            padding: 10px 20px;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 9px 20px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            border: none;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.18);
+        }
+
+        .btn-portal-lookup {
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+            border: 1.5px solid #10b981;
+            font-weight: 700;
+        }
+
+        .btn-portal-lookup:hover {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+            color: #ffffff !important;
+            border-color: #059669 !important;
+            box-shadow: 0 8px 22px rgba(16, 185, 129, 0.4) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Invoice Main Card */
+        .invoice-card {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(226, 232, 240, 0.9);
+            padding: 42px 46px;
+            position: relative;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Top Accent Bar */
+        .invoice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #059669 0%, #10b981 30%, #0284c7 65%, #d97706 100%);
+        }
+
+        /* Header Section */
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 28px;
+            border-bottom: 2px dashed #cbd5e1;
+            gap: 20px;
+        }
+
+        .brand-logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
+        }
+
+        .brand-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #10b981;
+        }
+
+        .brand-logo-text {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: -0.3px;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .brand-logo-sub {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .invoice-title-box {
+            text-align: right;
+        }
+
+        .invoice-main-title {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin: 0;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .invoice-sub-title {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        /* Seller & Invoice Meta Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 22px;
+            margin-top: 28px;
+            margin-bottom: 24px;
+        }
+
+        .seller-info-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            border-left: 6px solid #059669;
+            border-radius: 20px;
+            padding: 22px 24px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            box-shadow: 0 4px 15px rgba(5,150,105,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seller-info-box::before {
+            content: '\1F3EA';
+            position: absolute;
+            top: -5px;
+            right: 12px;
+            font-size: 4.5rem;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .seller-info-box .cluster-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #059669;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+
+        .seller-info-box .company-title {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: -0.2px;
+        }
+
+        .invoice-meta-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1px solid #fcd34d;
+            border-left: 6px solid #d97706;
+            border-radius: 20px;
+            padding: 22px 24px;
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(217,119,6,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .invoice-meta-box::before {
+            content: '\1F4CB';
+            position: absolute;
+            top: -5px;
+            right: 12px;
+            font-size: 4.5rem;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+
+        .invoice-meta-box .cluster-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #d97706;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .meta-label {
+            color: #92400e;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        /* Customer & Delivery Information Card */
+        .customer-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #93c5fd;
+            border-left: 6px solid #2563eb;
+            border-radius: 20px;
+            padding: 24px 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 15px rgba(37,99,235,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .customer-card::before {
+            content: '\1F464';
+            position: absolute;
+            top: -5px;
+            right: 16px;
+            font-size: 4.5rem;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .customer-card .cluster-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #2563eb;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 12px;
+            border-radius: 99px;
+            margin-bottom: 10px;
+        }
+
+        .section-header-title {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #2563eb;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(37,99,235,0.15);
+        }
+
+        .section-header-title i {
+            width: 28px;
+            height: 28px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .customer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 32px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .customer-grid-full {
+            grid-column: 1 / -1;
+        }
+
+        /* Table Styling */
+        .table-invoice-wrap {
+            border: 1px solid #cbd5e1;
+            border-radius: 18px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+            background: #ffffff;
+        }
+
+        .table-invoice {
+            width: 100%;
+            min-width: 820px;
+            margin-bottom: 0;
+            border-collapse: collapse;
+        }
+
+        .table-invoice th {
+            background: #0f172a;
+            color: #ffffff;
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 800;
+            padding: 14px 12px;
+            border: none;
+            vertical-align: middle;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .table-invoice th:nth-child(2) {
+            text-align: left;
+        }
+
+        .table-invoice td {
+            padding: 14px 12px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #0f172a;
+            vertical-align: middle;
+        }
+
+        .table-invoice tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-invoice tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Summary & In Words Section */
+        .summary-container {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .in-words-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            border-radius: 18px;
+            padding: 22px 24px;
+            font-size: 0.9rem;
+            line-height: 1.65;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.06);
+        }
+
+        .in-words-label {
+            font-weight: 800;
+            color: #15803d;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .in-words-text {
+            color: #0f172a;
+            font-weight: 800;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        .payment-summary-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.92rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-row.total-row {
+            border-top: 2px dashed #94a3b8;
+            padding-top: 14px;
+            margin-top: 4px;
+        }
+
+        .summary-total-label {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #0f172a;
+            text-transform: uppercase;
+        }
+
+        .summary-total-amount {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #dc2626;
+            letter-spacing: -0.5px;
+            white-space: nowrap;
+        }
+
+        /* Signatures Area */
+        .signatures-area {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+            margin-top: 10px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .sign-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .sign-title {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0f172a;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .sign-note {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+
+        /* Buyer Blue Confirmation Stamp */
+        .official-blue-stamp {
+            display: inline-block;
+            border: 3.5px double #2563eb;
+            border-radius: 20px;
+            padding: 14px 22px;
+            background: rgba(239, 246, 255, 0.98);
+            color: #2563eb;
+            text-align: center;
+            transform: rotate(2deg);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.22);
+            margin: 4px auto;
+            position: relative;
+            max-width: 350px;
+            user-select: none;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            transition: transform 0.3s ease;
+        }
+
+        .official-blue-stamp:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .official-blue-stamp .stamp-inner-border {
+            border: 1.5px dashed #3b82f6;
+            border-radius: 12px;
+            padding: 10px 16px;
+        }
+
+        .blue-stamp-header {
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #1d4ed8;
+        }
+
+        .blue-stamp-status {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: #2563eb;
+            margin: 4px 0 2px 0;
+            text-shadow: 0 0 1px rgba(37, 99, 235, 0.3);
+        }
+
+        .blue-stamp-stars {
+            font-size: 0.85rem;
+            color: #3b82f6;
+            letter-spacing: 5px;
+            line-height: 1;
+        }
+
+        .blue-stamp-sub {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #1e40af;
+            margin-top: 3px;
+        }
+
+        .blue-stamp-meta {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            line-height: 1.35;
+        }
+
+        .blue-stamp-cert {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            background: #dbeafe;
+            border-radius: 6px;
+            padding: 3px 10px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        /* Ultra-Realistic Corporate Red Seal */
+        .official-red-stamp {
+            display: inline-block;
+            border: 3.5px double #dc2626;
+            border-radius: 20px;
+            padding: 14px 22px;
+            background: rgba(254, 242, 242, 0.98);
+            color: #dc2626;
+            text-align: center;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 25px -5px rgba(220, 38, 38, 0.22);
+            margin: 4px auto;
+            position: relative;
+            max-width: 350px;
+            user-select: none;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            transition: transform 0.3s ease;
+        }
+
+        .official-red-stamp:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .official-red-stamp .stamp-inner-border {
+            border: 1.5px dashed #dc2626;
+            border-radius: 12px;
+            padding: 10px 16px;
+        }
+
+        .stamp-company-header {
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #b91c1c;
+        }
+
+        .stamp-main-status {
+            font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #dc2626;
+            margin: 4px 0 2px 0;
+            text-shadow: 0 0 1px rgba(220, 38, 38, 0.3);
+        }
+
+        .stamp-stars {
+            font-size: 0.85rem;
+            color: #dc2626;
+            letter-spacing: 5px;
+            line-height: 1;
+        }
+
+        .stamp-sub-text {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #991b1b;
+            margin-top: 3px;
+        }
+
+        .stamp-meta, .stamp-date {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #7f1d1d;
+            line-height: 1.35;
+        }
+
+        .stamp-cert {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #b91c1c;
+            background: #fee2e2;
+            border-radius: 6px;
+            padding: 3px 10px;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        /* Footer & QR Lookup */
+        .invoice-footer-bar {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.82rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .qr-lookup-box {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 12px 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .qr-image {
+            width: 78px;
+            height: 78px;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 3px;
+            border: 1px solid #cbd5e1;
+        }
+
+        /* Responsive Tuning */
+        @media (max-width: 768px) {
+            .invoice-card { padding: 28px 20px; }
+            .info-grid, .summary-container, .signatures-area, .customer-grid { grid-template-columns: 1fr; }
+            .invoice-header { flex-direction: column; align-items: flex-start; }
+            .invoice-title-box { text-align: left; }
+            .invoice-footer-bar { flex-direction: column; align-items: flex-start; }
+            .action-bar { border-radius: 20px; justify-content: center; }
+        }
+
+        /* Print Standard A4 Optimization */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                color: #000000 !important;
+            }
+
+            .action-bar-wrap, .no-print {
+                display: none !important;
+            }
+
+            .invoice-card {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+                border-radius: 0 !important;
+            }
+
+            .invoice-card::before { display: none; }
+
+            .table-invoice th {
+                background: #0f172a !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .table-invoice tbody tr:nth-child(even) {
+                background-color: #f8fafc !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .official-red-stamp, .official-blue-stamp, .in-words-box, .seller-info-box, .invoice-meta-box, .customer-card, .payment-summary-box, .qr-lookup-box {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            a { text-decoration: none !important; color: inherit !important; }
+        }
+
+        .btn-portal-lookup {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid #10b981 !important;
+            font-weight: 600 !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28) !important;
+        }
+        .btn-portal-lookup:hover, .btn-portal-lookup:focus {
+            background: linear-gradient(135deg, #047857 0%, #059669 100%) !important;
+            color: #ffffff !important;
+            border-color: #047857 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.42) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- On-Screen Floating Action Bar -->
+    <div class="action-bar-wrap no-print">
+        <div class="action-bar">
+            <a href="javascript:history.back()" class="action-btn btn btn-light text-dark shadow-sm">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+            
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <!-- Tải Hóa Đơn Word .DOCX -->
+                <a href="/badmintonshop.vn/order/invoice/docx?id=1" class="action-btn btn btn-primary bg-gradient shadow-sm" title="Tải văn bản hóa đơn Microsoft Word (.docx)">
+                    <i class="bi bi-file-earmark-word-fill"></i> Tải File Word (.DOCX)
+                </a>
+
+                <!-- Nút Duyệt & Đóng Dấu Admin -->
+                <a href="/badmintonshop.vn/invoice/lookup?code=INV-3F719EC3" target="_blank" class="action-btn btn-portal-lookup shadow-sm" title="Tra cứu trực tuyến trên portal">
+                        <i class="bi bi-search"></i> Cổng Tra Cứu
+                    </a>
+                <button type="button" class="action-btn btn btn-dark shadow-sm" onclick="window.print()" title="In trực tiếp ra giấy hoặc Lưu PDF (Ctrl+P)">
+                    <i class="bi bi-printer-fill"></i> In Hóa Đơn / PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông Báo Duyệt Thành Công -->
+    <!-- Printable Invoice Container -->
+    <div class="invoice-card" id="printableInvoice">
+
+        <!-- Header: Logo & Title -->
+        <div class="invoice-header">
+            <div>
+                <div class="brand-logo-badge">
+                    <div class="brand-logo-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <div>
+                        <div class="brand-logo-text">BADMINTONSHOP</div>
+                        <div class="brand-logo-sub">HỆ THỐNG CẦU LÔNG CHUYÊN NGHIỆP</div>
+                    </div>
+                </div>
+            </div>
+            <div class="invoice-title-box">
+                <h1 class="invoice-main-title">HÓA ĐƠN BÁN HÀNG</h1>
+                <div class="invoice-sub-title">COMMERCIAL SALES INVOICE</div>
+                <div class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1.5 mt-2 fw-bold font-mono rounded-pill">
+                    <i class="bi bi-patch-check-fill me-1"></i> BẢN THỂ HIỆN HÓA ĐƠN ĐIỆN TỬ
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Info & Invoice Metadata Grid -->
+        <div class="info-grid">
+            <div class="seller-info-box">
+                <div class="cluster-badge">
+                    <i class="bi bi-shop-window"></i> ĐƠN VỊ BÁN HÀNG (NGƯỜI BÁN)
+                </div>
+                <div class="company-title">
+                    CÔNG TY CỔ PHẦN THỂ THAO SMASH BADMINTON</div>
+                <div><strong>Mã số thuế Đơn vị bán hàng:</strong> <span class="font-mono fw-bold text-dark">0316899988</span></div>
+                <div><strong>Địa chỉ:</strong> 498/6 Nguyễn Tri Phương, Phường Hòa Cường, Quận Hải Châu, Thành Phố Đà Nẵng</div>
+                <div><strong>Hotline CSKH:</strong> <span class="text-danger fw-bold">0914 340 309</span></div>
+                <div><strong>Email:</strong> <span>datnguyen632009@gmail.com</span></div>
+                <div><strong>Website:</strong> <span class="text-primary fw-semibold">www.badmintonshop.vn</span></div>
+            </div>
+
+            <div class="invoice-meta-box">
+                <div class="cluster-badge">
+                    <i class="bi bi-file-earmark-text"></i> MẪU SỐ &amp; KÝ HIỆU CHỨNG TỪ
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Mẫu số:</span>
+                    <span class="meta-value font-mono">01GTKT0/001</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Ký hiệu:</span>
+                    <span class="meta-value font-mono">SM/26E</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Số hóa đơn:</span>
+                    <span class="meta-value font-mono text-primary fs-6 fw-bold">
+                        HD000001</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Ngày lập:</span>
+                    <span class="meta-value">
+                        28/10/2026 19:41</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Mã tra cứu:</span>
+                    <span class="meta-value font-mono text-danger fw-bold">
+                        INV-3F719EC3</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Mã đơn hàng:</span>
+                    <span class="meta-value font-mono text-secondary">#1</span>
+                </div>
+            </div>
+        </div>
+
+                <!-- Customer Info with Verified Avatar -->
+        <div class="customer-card">
+            <div class="cluster-badge">
+                <i class="bi bi-person-fill-check"></i> THÔNG TIN KHÁCH HÀNG (NGƯỜI MUA HÀNG)
+            </div>
+            <div class="section-header-title">
+                <i class="bi bi-person-fill-check"></i> Thông Tin Chi Tiết Người Mua
+            </div>
+            <!-- Avatar Khách hàng gắn với tài khoản ID Customer -->
+            <div class="d-flex align-items-center gap-3 mb-3.5 p-3 bg-white rounded-4 border shadow-xs" style="border: 1.5px solid #bfdbfe !important;">
+                <img src="/badmintonshop.vn/assets/img/profile/2_datnguyen632009.jpg" class="rounded-circle shadow-xs border border-2 border-primary-subtle flex-shrink-0" width="56" height="56" style="width: 56px !important; height: 56px !important; object-fit: cover !important;" alt="Nguyễn Tiến Đạt (Khách Hàng)" onerror="this.onerror=null;this.src='/badmintonshop.vn/assets/img/profile/2_datnguyen.jpg';">
+                <div>
+                    <h5 class="mb-0 fw-bold text-dark">Nguyễn Tiến Đạt (Khách Hàng)</h5>
+                    <div class="d-flex align-items-center gap-2 mt-1">
+                        <span class="badge bg-primary text-white font-mono px-2.5 py-0.5 rounded-pill" style="font-size: 0.72rem;">Customer ID: #2</span>
+                        <span class="badge d-inline-flex align-items-center gap-1 font-semibold" style="background-color: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #a7f3d0 !important; font-size: 0.75rem; padding: 4px 10px; border-radius: 9999px;"><i class="bi bi-patch-check-fill text-success"></i>Tài khoản xác thực</span>
+                    </div>
+                </div>
+            </div>
+            <div class="customer-grid">
+                <div>
+                    <strong>Họ và tên người mua:</strong>
+                    <span class="text-dark fw-bold">Nguyễn Tiến Đạt (Khách Hàng)</span>
+                </div>
+                <div>
+                    <strong>Mã khách hàng:</strong>
+                    <span class="badge bg-light text-primary border font-mono px-2 py-1 rounded-2">KH00002</span>
+                </div>
+                <div>
+                    <strong>Số điện thoại:</strong>
+                    <span class="text-danger fw-bold font-mono">0914340309</span>
+                </div>
+                <div>
+                    <strong>Email:</strong>
+                    <span class="text-secondary">datnguyen632009@gmail.com</span>
+                </div>
+                <div class="customer-grid-full">
+                    <strong>Địa chỉ giao nhận hàng:</strong>
+                    <span class="text-dark">498/6 Nguyễn Tri Phương, Phường Hải Châu, Quận Hải Châu, Thành phố Đà Nẵng</span>
+                </div>
+                <div>
+                        <strong>Số CCCD / CMND:</strong>
+                        <span class="font-mono text-dark">048200000002</span>
+                    </div>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <strong style="color: #1e3a8a;">Mã số thuế người mua (Customer MST):</strong>
+                    <span class="font-mono fw-bolder text-primary d-inline-flex align-items-center gap-1.5 px-3 py-1 rounded-3 shadow-sm" style="background: #eff6ff; border: 1.5px solid #93c5fd; font-size: 1.15rem; letter-spacing: 1.2px;">
+                                <i class="bi bi-shield-fill-check text-primary"></i> 048200000002</span>
+                        </div>
+                <div>
+                    <strong>Hình thức thanh toán:</strong>
+                    <span class="badge text-white px-3 py-1 rounded-pill" style="background-color: #059669 !important;">
+                        Chuyển khoản (MBBank)</span>
+                </div>
+                <div>
+                    <strong>Trạng thái giao dịch:</strong>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 fw-bold rounded-pill">
+                        <i class="bi bi-check-circle-fill me-1"></i> Đã thanh toán hợp lệ
+                    </span>
+                </div>
+                </div>
+        </div>
+
+        <!-- Calculation of Real Voucher Discount -->
+        <!-- Product Table -->
+        <div class="table-invoice-wrap">
+            <table class="table-invoice">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">STT</th>
+                        <th style="width: 65px;">Hình Ảnh</th>
+                        <th style="min-width: 220px; text-align: left;">Tên Hàng Hóa, Dịch Vụ</th>
+                        <th style="width: 95px;">Mã SP</th>
+                        <th style="width: 70px;">ĐVT</th>
+                        <th style="width: 80px;">Số Lượng</th>
+                        <th style="width: 135px; text-align: right;" class="text-end">Đơn Giá Gốc</th>
+                        <th style="width: 175px; text-align: right;" class="text-end">
+                            Giá Sau Giảm </th>
+                        <th style="width: 155px; text-align: right;" class="text-end">Thành Tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                                    <td class="text-center text-muted fw-semibold">1</td>
+                                    <td class="text-center">
+                                        <img src="/badmintonshop.vn/assets/img/product-1.png" alt="Apacs Z Ziggler" width="44" height="44" class="rounded-3 border shadow-xs" style="width: 44px; height: 44px; object-fit: contain; background: #ffffff;" onerror="this.onerror=null;this.src='/badmintonshop.vn/assets/img/product-1.png';">
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">Apacs Z Ziggler</div>
+                                    </td>
+                                    <td class="text-center font-mono">
+                                        <span class="badge bg-light text-primary border px-2 py-1 rounded-2">SP001</span>
+                                    </td>
+                                    <td class="text-center text-muted">Cái</td>
+                                    <td class="text-center fw-bold text-dark">2</td>
+                                    <td class="text-end font-mono" style="white-space: nowrap;">
+                                        <span class="fw-bold text-dark">1.650.000 đồng</span>
+                                            </td>
+                                    <td class="text-end font-mono" style="white-space: nowrap;">
+                                        <span class="fw-bold text-dark">1.650.000 đồng</span>
+                                                <small class="badge bg-light text-secondary border ms-1" style="font-size: 0.72rem;">Không áp mã</small>
+                                            </td>
+                                    <td class="text-end fw-bold font-mono" style="white-space: nowrap; color: #dc2626; font-size: 0.98rem;">
+                                        3.300.000 đồng
+                                    </td>
+                                </tr>
+                            </tbody>
+            </table>
+        </div>
+
+        <!-- Summary & In Words -->
+        <div class="summary-container">
+            <div class="in-words-box">
+                <div class="in-words-label">
+                    <i class="bi bi-chat-left-quote-fill"></i> Số tiền viết bằng chữ:
+                </div>
+                <div class="in-words-text" id="amountInWords">Đang tính toán...</div>
+                <div class="text-muted small mt-2">
+                    <i class="bi bi-shield-check text-success me-1"></i> Giá thanh toán đã bao gồm thuế GTGT (VAT) theo quy định hiện hành.
+                </div>
+            </div>
+
+            <div class="payment-summary-box">
+                <div class="summary-row">
+                    <span class="text-muted">Tổng tiền hàng:</span>
+                    <span class="fw-bold text-dark font-mono" style="white-space: nowrap;">
+                        3.300.000 đồng
+                    </span>
+                </div>
+                <div class="summary-row">
+                    <span class="text-muted">Giảm giá / Voucher:</span>
+                    <span class="fw-bold text-danger font-mono" style="white-space: nowrap;">
+                        - 0 đồng
+                    </span>
+                </div>
+                <div class="summary-row">
+                    <span class="text-muted">Phí vận chuyển:</span>
+                    <span class="fw-bold text-success font-mono">0 đồng (Miễn phí)</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span class="summary-total-label">TỔNG THANH TOÁN:</span>
+                    <span class="summary-total-amount font-mono" id="grandTotalDisplay">
+                        3.300.000 đồng
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signatures & Official Stamp -->
+        <div class="signatures-area">
+            <div class="sign-col">
+                <div class="sign-title">NGƯỜI MUA HÀNG</div>
+                <div class="sign-note">(Ký và ghi rõ họ tên)</div>
+                <div class="official-blue-stamp">
+                    <div class="stamp-inner-border">
+                        <div class="blue-stamp-header">
+                            ✦ Nguyễn Tiến Đạt (Khách Hàng) ✦
+                        </div>
+                        <div class="blue-stamp-status">ĐÃ XÁC NHẬN</div>
+                        <div class="blue-stamp-stars">★ ★ ★</div>
+                        <div class="blue-stamp-sub">NGƯỜI MUA ĐÃ KÝ ĐẦY ĐỦ</div>
+                        <div class="blue-stamp-meta">
+                            KH: KH00002</div>
+                        <div class="blue-stamp-meta">
+                            SĐT: 0914340309</div>
+                        <div class="blue-stamp-cert font-mono">
+                            <i class="bi bi-check-circle-fill me-1"></i>ĐÃ THANH TOÁN HỢP LỆ
+                        </div>
+                    </div>
+                </div>
+                <div class="fw-bold text-dark mt-2 small">
+                    Nguyễn Tiến Đạt (Khách Hàng)</div>
+            </div>
+
+            <div class="sign-col">
+                <div class="sign-title">ĐẠI DIỆN NGƯỜI BÁN HÀNG</div>
+                <div class="official-red-stamp">
+                    <div class="stamp-inner-border">
+                        <div class="stamp-company-header">
+                            ★ CÔNG TY CỔ PHẦN THỂ THAO SMASH BADMINTON ★
+                        </div>
+                        <div class="stamp-main-status">
+                            
+                                    ĐÃ DUYỆT THÀNH CÔNG ĐƠN HÀNG 
+                                </div>
+                        <div class="stamp-stars">★ ★ ★</div>
+                        <div class="stamp-sub-text">CHỨNG THỰC ĐIỆN TỬ HỢP LỆ</div>
+                        <div class="stamp-meta">
+                            MST Người Bán: 0316899988</div>
+                        <div class="stamp-date">
+                            Ký ngày: 
+                            28/10/2026 19:41</div>
+                        <div class="stamp-cert font-mono">
+                            SHA-256: CERT-20261028-OK
+                        </div>
+                    </div>
+                </div>
+                <div class="fw-bold text-dark mt-2">
+                    CÔNG TY CỔ PHẦN THỂ THAO SMASH BADMINTON</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="invoice-footer-bar">
+            <div>
+                <div><strong>Lưu ý:</strong> Hóa đơn điện tử khởi tạo từ hệ thống bán hàng trực tuyến theo Nghị định 123/2020/NĐ-CP & Thông tư 78/2021/TT-BTC.</div>
+                <div>Chính sách bảo hành chính hãng trong 90 ngày. Đổi mới vợt và phụ kiện lỗi kỹ thuật trong vòng 7 ngày kể từ ngày nhận hàng.</div>
+                <div class="mt-1">Tổng đài hỗ trợ kỹ thuật và bảo hành: <strong class="text-danger font-mono">0914 340 309</strong> | Website: <strong>badmintonshop.vn</strong></div>
+            </div>
+
+            <div class="qr-lookup-box">
+                <img class="qr-image" 
+                     src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=2&data=http://localhost:8080/badmintonshop.vn/invoice/lookup?code=INV-3F719EC3" 
+                     alt="QR Tra cứu HĐ" 
+                     onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'78\' height=\'78\' viewBox=\'0 0 72 72\'><rect width=\'72\' height=\'72\' fill=\'%23f1f5f9\'/><text x=\'36\' y=\'42\' font-size=\'10\' text-anchor=\'middle\' fill=\'%2364748b\'>QR CODE</text></svg>'" />
+                <div>
+                    <div class="fw-bold text-dark small"><i class="bi bi-qr-code-scan text-primary me-1"></i> Quét Tra Cứu HĐ</div>
+                    <div class="font-mono text-danger fw-bold small">INV-3F719EC3</div>
+                    <a href="/badmintonshop.vn/invoice/lookup?code=INV-3F719EC3" target="_blank" class="small text-primary text-decoration-none fw-semibold">
+                        Xem chi tiết <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="invoiceMeta" 
+         data-grand-total="3300000.00" 
+         data-order-id="1" 
+         style="display:none;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function convertNumberToVietnameseWords(n) {
+            if (!n || isNaN(n) || Number(n) === 0) return "Không đồng";
+            var num = Math.round(Math.abs(Number(n)));
+            var units = ["", "nghìn", "triệu", "tỷ", "nghìn tỷ", "triệu tỷ"];
+            var digits = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"];
+
+            function readThreeDigits(group, isLeading) {
+                var h = Math.floor(group / 100);
+                var t = Math.floor((group % 100) / 10);
+                var u = group % 10;
+                var res = "";
+
+                if (h > 0 || !isLeading) {
+                    res += digits[h] + " trăm ";
+                }
+
+                if (t > 1) {
+                    res += digits[t] + " mươi ";
+                    if (u === 1) res += "mốt ";
+                    else if (u === 5) res += "lăm ";
+                    else if (u > 0) res += digits[u] + " ";
+                } else if (t === 1) {
+                    res += "mười ";
+                    if (u === 5) res += "lăm ";
+                    else if (u > 0) res += digits[u] + " ";
+                } else {
+                    if ((h > 0 || !isLeading) && u > 0) {
+                        res += "lẻ " + digits[u] + " ";
+                    } else if (u > 0) {
+                        res += digits[u] + " ";
+                    }
+                }
+                return res.toString();
+            }
+
+            var groups = [];
+            var temp = num;
+            while (temp > 0) {
+                groups.push(temp % 1000);
+                temp = Math.floor(temp / 1000);
+            }
+
+            var textParts = [];
+            for (var i = groups.length - 1; i >= 0; i--) {
+                var g = groups[i];
+                if (g > 0) {
+                    var isLeadingGroup = (i === groups.length - 1);
+                    var gText = readThreeDigits(g, isLeadingGroup).trim();
+                    if (gText) {
+                        textParts.push(gText + (units[i] ? " " + units[i] : ""));
+                    }
+                }
+            }
+
+            var result = textParts.join(" ").trim().replace(/\s+/g, " ");
+            if (!result) return "Không đồng";
+            return result.charAt(0).toUpperCase() + result.slice(1) + " đồng chẵn.";
+        }
+
+        (function() {
+            var metaEl = document.getElementById('invoiceMeta');
+            var rawGrandTotal = metaEl ? parseFloat(metaEl.getAttribute('data-grand-total')) : 0;
+            var words = convertNumberToVietnameseWords(rawGrandTotal);
+            var wordsEl = document.getElementById('amountInWords');
+            if (wordsEl) {
+                wordsEl.innerText = words;
+            }
+
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('autoprint') === 'true' || urlParams.get('download') === 'pdf') {
+                setTimeout(function() {
+                    window.print();
+                }, 600);
+            }
+        })();
+    </script>
+    <div class="d-print-none mt-5">
+        <!-- ============================================================
+     BADMINTON SHOP - PREMIUM FOOTER (UNIFIED FOR ALL PAGES)
+     Đồng bộ 100% tất cả các trang: Home, Product, Cart, Profile...
+     ============================================================ -->
+            <style>
+                /* ============================================================
+       FOOTER DESIGN SYSTEM
+       ============================================================ */
+                .bs-footer {
+                    background-color: #0F172A;
+                    color: #94A3B8;
+                    font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+                    font-size: 0.9rem;
+                    line-height: 1.7;
+                    margin-top: 0;
+                }
+
+                /* FORCE FULL VISIBILITY OF ALL FOOTER SECTIONS IN BOTH CLIENT AND ADMIN */
+                /* STICKY FOOTER FLUSH AT BOTTOM */
+                html, body {
+                    min-height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                }
+
+                main, .main-layout, .page-wrapper, .site-wrapper, .admin-main-wrap, .main-content {
+                    flex: 1 0 auto;
+                }
+
+                .bs-footer,
+                .admin-main-wrap .bs-footer {
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                    margin-top: auto !important;
+                    margin-bottom: 0 !important;
+                    padding-bottom: 0 !important;
+                    background-color: #0F172A !important;
+                    padding: 0 !important;
+                    border-radius: 0 !important;
+                    box-shadow: none !important;
+                    border: none !important;
+                    flex-shrink: 0 !important;
+                }
+
+                /* TRIỆT TIÊU TOÀN BỘ AI COPILOT DƯỚI ĐÁY FOOTER */
+                #aiChatWidgetContainer,
+                .ai-chat-modern-widget,
+                #aiChatTriggerBtn {
+                    display: none !important;
+                    visibility: hidden !important;
+                    opacity: 0 !important;
+                    pointer-events: none !important;
+                    height: 0 !important;
+                    width: 0 !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    border: none !important;
+                    position: absolute !important;
+                    bottom: -9999px !important;
+                }
+
+                .bs-footer .footer-trust-bar,
+                .admin-main-wrap .bs-footer .footer-trust-bar {
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+
+                .bs-footer .footer-body,
+                .admin-main-wrap .bs-footer .footer-body {
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+
+                .bs-footer .footer-brand-section,
+                .admin-main-wrap .bs-footer .footer-brand-section {
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+
+                .bs-footer .footer-meta-bar,
+                .admin-main-wrap .bs-footer .footer-meta-bar {
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+
+                .bs-footer .footer-bottom,
+                .admin-main-wrap .bs-footer .footer-bottom {
+                    display: block !important;
+                    visibility: visible !important;
+                    opacity: 1 !important;
+                }
+
+                .admin-main-wrap .bs-footer .footer-desc {
+                    font-size: 0.86rem !important;
+                    line-height: 1.6 !important;
+                    color: #94a3b8 !important;
+                    margin-bottom: 1.25rem !important;
+                }
+
+                .admin-main-wrap .bs-footer .footer-col-title {
+                    color: #f1f5f9 !important;
+                    font-size: 0.95rem !important;
+                    font-weight: 700 !important;
+                    margin-bottom: 1.25rem !important;
+                }
+
+                /* 100% FULLSCREEN FOOTER ACROSS ALL DISPLAYS */
+                .bs-footer .container,
+                .bs-footer .container-fluid,
+                .bs-footer .container-fluid-px,
+                .admin-main-wrap .bs-footer .container,
+                .admin-main-wrap .bs-footer .container-fluid,
+                .admin-main-wrap .bs-footer .container-fluid-px {
+                    max-width: 100% !important;
+                    width: 100% !important;
+                    padding-left: clamp(1rem, 3.5vw, 3.5rem) !important;
+                    padding-right: clamp(1rem, 3.5vw, 3.5rem) !important;
+                }
+
+                /* TRUST BAR */
+                .footer-trust-bar {
+                    background: #1E293B;
+                    border-bottom: 1px solid #334155;
+                    padding: 1.5rem 0;
+                }
+
+                .trust-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 14px;
+                    color: #CBD5E1;
+                    padding: 0 1rem;
+                }
+
+                .trust-item+.trust-item {
+                    border-left: 1px solid #334155;
+                }
+
+                .trust-icon-wrap {
+                    width: 48px;
+                    height: 48px;
+                    border-radius: 12px;
+                    background: rgba(5, 150, 105, 0.15);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-shrink: 0;
+                    font-size: 1.4rem;
+                    color: #10B981;
+                    transition: all 0.3s ease;
+                }
+
+                .trust-item:hover .trust-icon-wrap {
+                    background: #059669;
+                    color: #fff;
+                    transform: scale(1.1) rotate(-5deg);
+                }
+
+                .trust-text strong {
+                    display: block;
+                    color: #F1F5F9;
+                    font-size: 0.9rem;
+                    font-weight: 700;
+                    line-height: 1.3;
+                }
+
+                .trust-text span {
+                    font-size: 0.78rem;
+                    color: #64748B;
+                }
+
+                /* MAIN FOOTER BODY */
+                .footer-body {
+                    padding: 4rem 0 3rem;
+                    border-bottom: 1px solid #1E293B;
+                }
+
+                /* Column 1: Brand */
+                .footer-logo-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 12px;
+                    text-decoration: none;
+                    color: #fff;
+                    margin-bottom: 1.25rem;
+                }
+
+                .footer-logo-icon {
+                    width: 44px;
+                    height: 44px;
+                    background: linear-gradient(135deg, #059669, #047857);
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.4rem;
+                    color: #fff;
+                    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+                    flex-shrink: 0;
+                }
+
+                .footer-logo-text strong {
+                    display: block;
+                    font-size: 1.25rem;
+                    font-weight: 900;
+                    letter-spacing: -0.5px;
+                    color: #F1F5F9;
+                    line-height: 1;
+                }
+
+                .footer-logo-text span {
+                    font-size: 0.72rem;
+                    color: #64748B;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                }
+
+                .footer-desc {
+                    color: #64748B;
+                    font-size: 0.88rem;
+                    line-height: 1.7;
+                    margin-bottom: 1.5rem;
+                }
+
+                .footer-contact-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0 0 1.5rem;
+                }
+
+                .footer-contact-list li {
+                    display: flex;
+                    align-items: flex-start;
+                    gap: 10px;
+                    margin-bottom: 0.75rem;
+                    font-size: 0.88rem;
+                    color: #94A3B8;
+                }
+
+                .footer-contact-list li i {
+                    color: #10B981;
+                    font-size: 1rem;
+                    margin-top: 2px;
+                    flex-shrink: 0;
+                }
+
+                .footer-contact-list li a {
+                    color: #94A3B8;
+                    text-decoration: none;
+                    transition: color 0.2s;
+                }
+
+                .footer-contact-list li a:hover {
+                    color: #34D399;
+                }
+
+                /* Social Buttons */
+                .footer-social {
+                    display: flex;
+                    gap: 10px;
+                    flex-wrap: wrap;
+                }
+
+                .social-btn {
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.05rem;
+                    text-decoration: none;
+                    transition: all 0.3s ease;
+                    border: 1px solid #334155;
+                    color: #94A3B8;
+                    background: transparent;
+                    position: relative;
+                    overflow: hidden;
+                }
+
+                .social-btn::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background: #059669;
+                    opacity: 0;
+                    transition: opacity 0.3s;
+                }
+
+                .social-btn i {
+                    position: relative;
+                    z-index: 1;
+                }
+
+                .social-btn:hover::before {
+                    opacity: 1;
+                }
+
+                .social-btn:hover {
+                    color: #fff;
+                    border-color: #059669;
+                    transform: translateY(-4px);
+                    box-shadow: 0 8px 16px rgba(5, 150, 105, 0.3);
+                }
+
+                /* Column Headings */
+                .footer-col-title {
+                    color: #F8FAFC;
+                    font-size: 0.92rem;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.5px;
+                    margin-bottom: 1.25rem;
+                    position: relative;
+                    padding-bottom: 0.65rem;
+                    word-break: break-word;
+                    line-height: 1.3;
+                }
+
+                .footer-col-title::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 36px;
+                    height: 2.5px;
+                    background: linear-gradient(90deg, #10B981, #059669);
+                    border-radius: 2px;
+                    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+                }
+
+                /* Footer Links */
+                .footer-link-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                }
+
+                .footer-link-list li {
+                    margin-bottom: 0.65rem;
+                }
+
+                .footer-link-list a {
+                    color: #CBD5E1;
+                    text-decoration: none;
+                    font-size: 0.88rem;
+                    font-weight: 500;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+                    padding: 3px 6px;
+                    border-radius: 6px;
+                }
+
+                .footer-link-list a i {
+                    font-size: 0.72rem;
+                    opacity: 0.45;
+                    transform: translateX(-3px);
+                    transition: all 0.25s ease;
+                    color: #10B981;
+                }
+
+                .footer-link-list a:hover {
+                    color: #FFFFFF;
+                    background: rgba(255, 255, 255, 0.05);
+                    padding-left: 10px;
+                    text-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+                }
+
+                .footer-link-list a:hover i {
+                    opacity: 1;
+                    transform: translateX(0);
+                    color: #34D399;
+                }
+
+                /* Newsletter */
+                .newsletter-box {
+                    background: #1E293B;
+                    border-radius: 16px;
+                    padding: 1.75rem;
+                    border: 1px solid #334155;
+                }
+
+                .newsletter-box p {
+                    color: #64748B;
+                    font-size: 0.85rem;
+                    margin-bottom: 1rem;
+                }
+
+                .newsletter-form-row {
+                    display: flex;
+                    gap: 0;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    border: 1px solid #334155;
+                    background: #0F172A;
+                    transition: border-color 0.3s;
+                }
+
+                .newsletter-form-row:focus-within {
+                    border-color: #059669;
+                    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+                }
+
+                .newsletter-input {
+                    flex: 1;
+                    background: transparent;
+                    border: none;
+                    outline: none;
+                    padding: 0.85rem 1rem;
+                    font-size: 0.88rem;
+                    color: #CBD5E1;
+                    font-family: inherit;
+                }
+
+                .newsletter-input::placeholder {
+                    color: #475569;
+                }
+
+                .newsletter-btn {
+                    background: #059669;
+                    border: none;
+                    padding: 0.85rem 1.25rem;
+                    color: #fff;
+                    font-size: 1rem;
+                    cursor: pointer;
+                    transition: background 0.2s;
+                    display: flex;
+                    align-items: center;
+                }
+
+                .newsletter-btn:hover {
+                    background: #047857;
+                }
+
+                .newsletter-benefits {
+                    list-style: none;
+                    padding: 0;
+                    margin: 1rem 0 0;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 0.4rem;
+                }
+
+                .newsletter-benefits li {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 0.75rem;
+                    color: #475569;
+                }
+
+                .newsletter-benefits li i {
+                    color: #10B981;
+                    font-size: 0.75rem;
+                    flex-shrink: 0;
+                }
+
+                /* PAYMENT & SHIPPING ROW */
+                .footer-meta-bar {
+                    padding: 1.5rem 0;
+                    border-bottom: 1px solid #1E293B;
+                }
+
+                .payment-label {
+                    font-size: 0.75rem;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    color: #475569;
+                    font-weight: 700;
+                    margin-bottom: 0.5rem;
+                }
+
+                .payment-methods {
+                    display: flex;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                    align-items: center;
+                }
+
+                .pm-badge {
+                    background: #1E293B;
+                    border: 1px solid #334155;
+                    border-radius: 6px;
+                    padding: 5px 12px;
+                    font-size: 0.78rem;
+                    font-weight: 700;
+                    letter-spacing: 0.5px;
+                    color: #94A3B8;
+                    transition: all 0.2s;
+                    white-space: nowrap;
+                }
+
+                .pm-badge:hover {
+                    border-color: #34D399;
+                    color: #34D399;
+                }
+
+                .pm-badge.pm-visa {
+                    color: #EAB308;
+                }
+
+                .pm-badge.pm-master {
+                    color: #EF4444;
+                }
+
+                .pm-badge.pm-momo {
+                    color: #D946EF;
+                }
+
+                .pm-badge.pm-vnpay {
+                    color: #3B82F6;
+                }
+
+                .pm-badge.pm-jcb {
+                    color: #8B5CF6;
+                }
+
+                /* BOTTOM BAR */
+                .footer-bottom-bar {
+                    padding: 1.5rem 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                }
+
+                .footer-copyright {
+                    font-size: 0.82rem;
+                    color: #475569;
+                }
+
+                .footer-copyright strong {
+                    color: #94A3B8;
+                }
+
+                .footer-bottom-links {
+                    display: flex;
+                    gap: 1.5rem;
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                    flex-wrap: wrap;
+                }
+
+                .footer-bottom-links a {
+                    font-size: 0.82rem;
+                    color: #475569;
+                    text-decoration: none;
+                    transition: color 0.2s;
+                }
+
+                .footer-bottom-links a:hover {
+                    color: #94A3B8;
+                }
+
+                /* BACK TO TOP */
+                #btt-btn {
+                    position: fixed !important;
+                    bottom: 84px !important;
+                    right: 24px !important;
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 12px;
+                    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+                    color: #fff;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.2rem;
+                    cursor: pointer;
+                    border: 2px solid rgba(255, 255, 255, 0.25);
+                    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.4);
+                    opacity: 0;
+                    visibility: hidden;
+                    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    z-index: 99998 !important;
+                }
+
+                #btt-btn.visible {
+                    opacity: 1;
+                    visibility: visible;
+                }
+
+                #btt-btn:hover {
+                    transform: translateY(-4px) scale(1.05);
+                    box-shadow: 0 12px 28px rgba(5, 150, 105, 0.5);
+                    background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+                }
+
+                /* RESPONSIVE ADJUSTMENTS */
+                @media (max-width: 991px) {
+                    .trust-item+.trust-item {
+                        border-left: none;
+                    }
+
+                    .footer-body {
+                        padding: 3rem 0 2rem;
+                    }
+
+                    .newsletter-benefits {
+                        grid-template-columns: 1fr;
+                    }
+
+                    .footer-bottom-bar {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+
+                    .footer-bottom-links {
+                        justify-content: center;
+                    }
+                }
+
+                @media (max-width: 575px) {
+                    .footer-trust-bar .row>div+div {
+                        margin-top: 1rem;
+                    }
+
+                    .payment-methods {
+                        gap: 6px;
+                    }
+                }
+            </style>
+
+            <footer class="bs-footer ">
+                <!-- TRUST BAR - VIP 2026 GOLDEN TRUST BADGES -->
+                <div class="footer-trust-bar py-4"
+                    style="display: block !important; visibility: visible !important; opacity: 1 !important; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); border-top: 1px solid rgba(16, 185, 129, 0.2); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+                    <div class="container-fluid container-fluid-px">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-6 col-md-3">
+                                <div class="trust-item p-2 rounded-3"
+                                    style="transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+                                    <div class="trust-icon-wrap"
+                                        style="background: linear-gradient(135deg, rgba(16,185,129,0.2) 0%, rgba(5,150,105,0.3) 100%); border: 1px solid rgba(16,185,129,0.4); box-shadow: 0 0 15px rgba(16,185,129,0.2);">
+                                        <i class="bi bi-patch-check-fill text-warning"></i></div>
+                                    <div class="trust-text">
+                                        <strong class="text-white" style="letter-spacing: 0.3px;">100% Chính Hãng</strong>
+                                        <span style="color: #94a3b8;">Đền 10 lần nếu phát hiện hàng giả</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="trust-item p-2 rounded-3"
+                                    style="transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+                                    <div class="trust-icon-wrap"
+                                        style="background: linear-gradient(135deg, rgba(59,130,246,0.2) 0%, rgba(37,99,235,0.3) 100%); border: 1px solid rgba(59,130,246,0.4); box-shadow: 0 0 15px rgba(59,130,246,0.2);">
+                                        <i class="bi bi-lightning-charge-fill text-warning"></i></div>
+                                    <div class="trust-text">
+                                        <strong class="text-white" style="letter-spacing: 0.3px;">Giao Siêu Tốc 2H</strong>
+                                        <span style="color: #94a3b8;">Miễn phí đơn từ 500.000 đồng</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="trust-item p-2 rounded-3"
+                                    style="transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+                                    <div class="trust-icon-wrap"
+                                        style="background: linear-gradient(135deg, rgba(245,158,11,0.2) 0%, rgba(217,119,6,0.3) 100%); border: 1px solid rgba(245,158,11,0.4); box-shadow: 0 0 15px rgba(245,158,11,0.2);">
+                                        <i class="bi bi-arrow-repeat text-warning"></i></div>
+                                    <div class="trust-text">
+                                        <strong class="text-white" style="letter-spacing: 0.3px;">Đổi Trả 7 Ngày</strong>
+                                        <span style="color: #94a3b8;">1 đồngổi 1 linh hoạt tận nơi</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="trust-item p-2 rounded-3"
+                                    style="transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+                                    <div class="trust-icon-wrap"
+                                        style="background: linear-gradient(135deg, rgba(236,72,153,0.2) 0%, rgba(219,39,119,0.3) 100%); border: 1px solid rgba(236,72,153,0.4); box-shadow: 0 0 15px rgba(236,72,153,0.2);">
+                                        <i class="bi bi-shield-lock-fill text-warning"></i></div>
+                                    <div class="trust-text">
+                                        <strong class="text-white" style="letter-spacing: 0.3px;">Bảo Hành FRS 2026</strong>
+                                        <span style="color: #94a3b8;">Kích hoạt điện tử theo MST</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAIN FOOTER BODY -->
+                <div class="footer-body"
+                    style="display: block !important; visibility: visible !important; opacity: 1 !important;">
+                    <div class="container-fluid container-fluid-px">
+                        <div class="row g-4">
+
+                            <!-- CỘT 1: BRAND & LIÊN HỆ -->
+                            <div class="col-lg-3 col-md-6 footer-brand-section"
+                                style="display: block !important; visibility: visible !important; opacity: 1 !important;">
+                                <a href="/badmintonshop.vn/home" class="footer-logo-link">
+                                    <div class="footer-logo-icon">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                                            stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"></circle>
+                                            <path d="M12 2v20M2 12h20"></path>
+                                            <path
+                                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                                            </path>
+                                        </svg>
+                                    </div>
+                                    <div class="footer-logo-text">
+                                        <strong>BADMINTON SHOP</strong>
+                                        <span>Thế giới vợt cầu lông</span>
+                                    </div>
+                                </a>
+
+                                <p class="footer-desc">
+                                    Hệ thống chuyên cung cấp vợt cầu lông chính hãng, phụ kiện và thiết bị thể thao chất
+                                    lượng cao từ các thương hiệu Yonex, Victor, Li-Ning, Mizuno.
+                                </p>
+
+                                <ul class="footer-contact-list">
+                                    <li>
+                                        <i class="bi bi-geo-alt-fill text-danger"></i>
+                                        <span>498/6 Nguyễn Tri Phương, Phường Hòa Cường, Quận Hải Châu, Thành phố Đà
+                                            Nẵng</span>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-telephone-fill text-success"></i>
+                                        <a href="tel:0914340309">Hotline tư vấn kỹ thuật:
+                                            <strong>0914.340.309</strong></a>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-envelope-fill"></i>
+                                        <a href="mailto:datnguyen632009@gmail.com">datnguyen632009@gmail.com</a>
+                                    </li>
+                                    <li>
+                                        <i class="bi bi-clock-fill"></i>
+                                        <span>Mở cửa: 8:00 – 22:00 (T2 – CN)</span>
+                                    </li>
+                                </ul>
+
+                                <div class="footer-social">
+                                    <a href="https://www.facebook.com/datnttd01666" class="social-btn" title="Facebook"
+                                        aria-label="Facebook" target="_blank"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/datnttd01666" class="social-btn"
+                                        title="Instagram" aria-label="Instagram" target="_blank"><i
+                                            class="bi bi-instagram"></i></a>
+                                    <a href="https://www.tiktok.com/@tdat632009" class="social-btn" title="TikTok"
+                                        aria-label="TikTok" target="_blank"><i class="bi bi-tiktok"></i></a>
+                                    <a href="https://zalo.me/0914340309" class="social-btn" title="Zalo"
+                                        aria-label="Zalo" target="_blank"
+                                        style="font-weight:900; font-size:0.75rem;">Zalo</a>
+                                </div>
+                            </div>
+
+                            <!-- CỘT 2: VỀ CHÚNG TÔI -->
+                            <div class="col-lg-2 col-md-6 col-6">
+                                <h4 class="footer-col-title">Về Chúng Tôi</h4>
+                                <ul class="footer-link-list">
+                                    <li><a href="/badmintonshop.vn/about"><i
+                                                class="bi bi-chevron-right"></i>Giới thiệu</a></li>
+                                    <li><a href="/badmintonshop.vn/news"><i
+                                                class="bi bi-chevron-right"></i>Tin tức &amp; Blog</a></li>
+                                    <li><a href="/badmintonshop.vn/contact"><i
+                                                class="bi bi-chevron-right"></i>Liên hệ</a></li>
+                                    <li><a href="/badmintonshop.vn/invoice/lookup"><i
+                                                class="bi bi-chevron-right"></i>Tra cứu HĐ &amp; MST</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- CỘT 3: HỖ TRỢ KHÁCH HÀNG -->
+                            <div class="col-lg-2 col-md-6 col-6">
+                                <h4 class="footer-col-title">Hỗ Trợ Khách Hàng</h4>
+                                <ul class="footer-link-list">
+                                    <li><a href="/badmintonshop.vn/order-history"><i
+                                                class="bi bi-chevron-right"></i>Tra cứu đơn hàng</a></li>
+                                    <li><a href="/badmintonshop.vn/invoice/lookup"><i
+                                                class="bi bi-chevron-right"></i>Tra cứu hóa đơn điện tử</a></li>
+                                    <li><a href="/badmintonshop.vn/support"><i
+                                                class="bi bi-chevron-right"></i>Trung Tâm Hỗ Trợ Khách Hàng</a></li>
+                                    <li><a href="/badmintonshop.vn/warranty"><i
+                                                class="bi bi-chevron-right"></i>Chính Sách Bảo Hành Tiêu Chuẩn</a></li>
+                                    <li><a href="/badmintonshop.vn/warranty/claim"><i
+                                                class="bi bi-chevron-right"></i>Tra cứu &amp; Yêu cầu bảo hành</a></li>
+                                    <li><a href="/badmintonshop.vn/privacy"><i
+                                                class="bi bi-chevron-right"></i>Chính Sách Bảo Mật Thông Tin</a></li>
+                                    <li><a href="/badmintonshop.vn/terms"><i
+                                                class="bi bi-chevron-right"></i>Quy định chung &amp; Tuổi (18+)</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- CỘT 4: DANH MỤC -->
+                            <div class="col-lg-2 col-md-6 col-6">
+                                <h4 class="footer-col-title">Danh Mục</h4>
+                                <ul class="footer-link-list">
+                                    <li><a href="/badmintonshop.vn/products?brand=Yonex"><i
+                                                class="bi bi-chevron-right"></i>Vợt Yonex</a></li>
+                                    <li><a href="/badmintonshop.vn/products?brand=Victor"><i
+                                                class="bi bi-chevron-right"></i>Vợt Victor</a></li>
+                                    <li><a href="/badmintonshop.vn/products?brand=Li-Ning"><i
+                                                class="bi bi-chevron-right"></i>Vợt Li-Ning</a></li>
+                                    <li><a href="/badmintonshop.vn/products?sort=discount"><i
+                                                class="bi bi-chevron-right"></i>Khuyến mãi Hot</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- CỘT 5: ĐĂNG KÝ NHẬN TIN -->
+                            <div class="col-lg-3 col-md-6">
+                                <h4 class="footer-col-title">Đăng Ký Nhận Tin</h4>
+                                <div class="newsletter-box position-relative overflow-hidden"
+                                    style="background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(16, 185, 129, 0.25); box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <span class="badge rounded-pill px-2.5 py-1"
+                                            style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #ffffff; font-size: 0.7rem; font-weight: 800;">
+                                            <i class="bi bi-star-fill text-warning me-1"></i> VIP PRIVILEGE
+                                        </span>
+                                    </div>
+                                    <p>Nhận ngay mã giảm <strong style="color:#10b981; font-weight: 800;">10%</strong>
+                                        cho đơn đầu tiên và đặc quyền cập nhật siêu phẩm giới hạn.</p>
+                                    <form class="newsletter-form-row" onsubmit="return handleNewsletter(event)"
+                                        style="border: 1px solid rgba(16, 185, 129, 0.4); box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);">
+                                        <input type="email" class="newsletter-input" placeholder="Nhập địa chỉ email..."
+                                            required aria-label="Email đăng ký nhận tin">
+                                        <button type="submit" class="newsletter-btn" aria-label="Đăng ký"
+                                            style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);"><i
+                                                class="bi bi-send-fill"></i></button>
+                                    </form>
+                                    <ul class="newsletter-benefits">
+                                        <li><i class="bi bi-check-circle-fill text-emerald"></i>Khuyến mãi độc quyền
+                                        </li>
+                                        <li><i class="bi bi-check-circle-fill text-emerald"></i>Voucher giảm giá</li>
+                                        <li><i class="bi bi-check-circle-fill text-emerald"></i>Sản phẩm mới nhất</li>
+                                        <li><i class="bi bi-check-circle-fill text-emerald"></i>Tin tức giải đấu</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAYMENT & SHIPPING BAR -->
+                <div class="footer-meta-bar"
+                    style="display: block !important; visibility: visible !important; opacity: 1 !important;">
+                    <div class="container-fluid container-fluid-px">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-6">
+                                <div class="payment-label">Phương thức thanh toán</div>
+                                <div class="payment-methods">
+                                    <span class="pm-badge pm-visa">VISA</span>
+                                    <span class="pm-badge pm-master">Mastercard</span>
+                                    <span class="pm-badge pm-jcb">JCB</span>
+                                    <span class="pm-badge pm-momo">MoMo</span>
+                                    <span class="pm-badge pm-vnpay">VNPay</span>
+                                    <span class="pm-badge">COD</span>
+                                    <span class="pm-badge">Banking</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="payment-label">Vận chuyển</div>
+                                <div class="payment-methods">
+                                    <span class="pm-badge"><i class="bi bi-truck me-1"></i>Giao nhanh</span>
+                                    <span class="pm-badge"><i class="bi bi-box me-1"></i>Toàn quốc</span>
+                                    <span class="pm-badge"><i class="bi bi-gift me-1"></i>Đóng gói cẩn thận</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM BAR -->
+                <div class="footer-bottom"
+                    style="display: block !important; visibility: visible !important; opacity: 1 !important;">
+                    <div class="container-fluid container-fluid-px">
+                        <div class="footer-bottom-bar">
+                            <p class="footer-copyright mb-0 d-flex align-items-center flex-wrap gap-2">
+                                <span>&copy; 2026 <strong>Badminton Shop</strong>. All Rights Reserved.</span>
+                                </p>
+                            <ul class="footer-bottom-links">
+                                <li><a href="/badmintonshop.vn/chinh-sach-bao-mat">Chính sách bảo
+                                        mật</a></li>
+                                <li><a href="/badmintonshop.vn/dieu-khoan-su-dung">Quy định &amp; Điều
+                                        khoản (18+)</a></li>
+                                <li><a href="/badmintonshop.vn/warranty">Chính sách bảo hành</a></li>
+                                <li><a href="/badmintonshop.vn/warranty/claim">Đăng ký bảo hành</a>
+                                </li>
+                                <li><a href="/badmintonshop.vn/store-system">Hệ thống cửa hàng</a></li>
+                                <li><a href="/badmintonshop.vn/home" target="_blank">Trang chủ cửa hàng
+                                        <i class="bi bi-box-arrow-up-right ms-1"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BACK TO TOP BUTTON -->
+                <a href="javascript:void(0)" id="btt-btn" title="Lên đầu trang" aria-label="Scroll to top">
+                    <i class="bi bi-chevron-up"></i>
+                </a>
+            </footer>
+
+            <script>
+                // Back to top button
+                (function () {
+                    const strayAi = document.getElementById('aiChatWidgetContainer');
+                    if (strayAi && strayAi.parentNode) strayAi.parentNode.removeChild(strayAi);
+                    const dup = document.getElementById('vipBackToTopBtn');
+                    if (dup && dup.parentNode) dup.parentNode.removeChild(dup);
+                    const btn = document.getElementById('btt-btn');
+                    if (!btn) return;
+
+                    window.addEventListener('scroll', function () {
+                        if (window.scrollY > 400) {
+                            btn.classList.add('visible');
+                        } else {
+                            btn.classList.remove('visible');
+                        }
+                    }, { passive: true });
+
+                    btn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                })();
+
+                // Newsletter subscription
+                function handleNewsletter(e) {
+                    e.preventDefault();
+                    const form = e.target;
+                    const input = form.querySelector('input[type=email]');
+                    const btn = form.querySelector('button');
+                    if (!input || !input.value.trim()) return false;
+
+                    const originalBtnHtml = btn.innerHTML;
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>';
+                    btn.disabled = true;
+
+                    fetch('/badmintonshop.vn/newsletter', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: 'email=' + encodeURIComponent(input.value.trim())
+                    })
+                        .then(function (res) {
+                            if (!res.ok) throw new Error('HTTP ' + res.status);
+                            return res.json();
+                        })
+                        .then(function (data) {
+                            if (data.success) {
+                                // Hiển thị banner thành công với mã giảm giá nổi bật
+                                const successHtml =
+                                    '<div style="background:linear-gradient(135deg,#10B981,#059669);border-radius:12px;padding:14px 18px;text-align:center;animation:fadeInUp .4s ease;">' +
+                                    '<div style="font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px;">🎉 Đăng ký thành công!</div>' +
+                                    '<div style="font-size:.85rem;color:rgba(255,255,255,.9);margin-bottom:8px;">Mã giảm <strong>10%</strong> cho đơn hàng đầu tiên của bạn:</div>' +
+                                    '<div style="display:inline-block;background:#fff;color:#059669;font-size:1.3rem;font-weight:900;letter-spacing:4px;padding:8px 22px;border-radius:8px;cursor:pointer;" ' +
+                                    'onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + data.code + '\').then(function(){this.textContent=\'✔ Đã copy!\';}.bind(this))" ' +
+                                    'title="Click để copy">' + data.code + '</div>' +
+                                    '<div style="font-size:.78rem;color:rgba(255,255,255,.8);margin-top:6px;">Nhập mã này tại bước thanh toán</div>' +
+                                    '</div>';
+
+                                // Thay thế form bằng banner thành công
+                                form.outerHTML = successHtml;
+                            } else {
+                                let errDiv = form.querySelector('.newsletter-error-msg');
+                                if (!errDiv) {
+                                    errDiv = document.createElement('div');
+                                    errDiv.className = 'newsletter-error-msg text-warning small mt-2 fw-semibold';
+                                    form.appendChild(errDiv);
+                                }
+                                errDiv.textContent = '⚠️ ' + (data.message || 'Có lỗi xảy ra, vui lòng thử lại sau.');
+                                btn.innerHTML = originalBtnHtml;
+                                btn.disabled = false;
+                            }
+                        })
+                        .catch(function (error) {
+                            console.error('Newsletter error:', error);
+                            btn.innerHTML = originalBtnHtml;
+                            btn.disabled = false;
+                            let errDiv = form.querySelector('.newsletter-error-msg');
+                            if (!errDiv) {
+                                errDiv = document.createElement('div');
+                                errDiv.className = 'newsletter-error-msg text-warning small mt-2 fw-semibold';
+                                form.appendChild(errDiv);
+                            }
+                            errDiv.textContent = '⚠️ Có lỗi kết nối, vui lòng thử lại sau.';
+                        });
+
+                    return false;
+                }
+            </script>
+            <script src="/badmintonshop.vn/assets/js/animations.js"></script>
+            <script
+                src="/badmintonshop.vn/assets/js/modern-experience.js?v=20261013_smooth_motion"></script>
+
+            <!-- ============================================================
+     GLOBAL FULLSCREEN PRODUCT IMAGE LIGHTBOX (VIP 2026)
+     ============================================================ -->
+            <div id="globalProductLightboxModal" class="global-product-lightbox-modal" role="dialog" aria-modal="true"
+                aria-label="Xem ảnh sản phẩm toàn màn hình" style="display: none;">
+                <!-- Top Bar Controls -->
+                <div class="global-lightbox-topbar">
+                    <div class="d-flex align-items-center gap-2">
+                        <span id="globalLightboxBrand"
+                            class="badge bg-warning text-dark font-monospace fw-bold px-2.5 py-1">SMASH</span>
+                        <span id="globalLightboxTitle" class="text-white fw-bold text-truncate"
+                            style="max-width: 50vw; font-size: 1rem;">Tên Sản Phẩm</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="global-lightbox-btn" onclick="globalLightboxZoomOut()"
+                            title="Thu nhỏ (-)">
+                            <i class="bi bi-zoom-out"></i>
+                        </button>
+                        <button type="button" class="global-lightbox-btn" onclick="globalLightboxZoomReset()"
+                            title="Mặc định (1:1)">
+                            <i class="bi bi-aspect-ratio"></i>
+                        </button>
+                        <button type="button" class="global-lightbox-btn" onclick="globalLightboxZoomIn()"
+                            title="Phóng to (+)">
+                            <i class="bi bi-zoom-in"></i>
+                        </button>
+                        <a id="globalLightboxDetailLink" href="#"
+                            class="btn btn-sm btn-success fw-bold px-3 ms-2 d-none d-sm-inline-flex align-items-center gap-1">
+                            <span>Xem Chi Tiết</span> <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <button type="button" class="global-lightbox-btn btn-close-lightbox ms-2"
+                            onclick="closeGlobalProductFullscreen()" title="Đóng (Esc)">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center Stage Container -->
+                <div class="global-lightbox-stage" onclick="closeGlobalProductFullscreenOnBackdrop(event)">
+                    <div class="global-lightbox-img-wrapper" id="globalLightboxImgWrapper">
+                        <img id="globalLightboxImg" src="" alt="Ảnh sản phẩm toàn màn hình" />
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                let globalLightboxZoom = 1;
+                function openGlobalProductFullscreen(src, title, brand, detailUrl) {
+                    if (!src) return;
+                    const modal = document.getElementById('globalProductLightboxModal');
+                    const img = document.getElementById('globalLightboxImg');
+                    const titleEl = document.getElementById('globalLightboxTitle');
+                    const brandEl = document.getElementById('globalLightboxBrand');
+                    const linkEl = document.getElementById('globalLightboxDetailLink');
+                    if (!modal || !img) return;
+
+                    img.src = src;
+                    globalLightboxZoom = 1;
+                    img.style.transform = 'scale(1)';
+
+                    if (titleEl) titleEl.textContent = title || 'Chi Tiết Sản Phẩm';
+                    if (brandEl) {
+                        brandEl.textContent = brand || 'SMASH BADMINTON';
+                        brandEl.style.display = brand ? 'inline-block' : 'none';
+                    }
+                    if (linkEl) {
+                        if (detailUrl) {
+                            linkEl.href = detailUrl;
+                            linkEl.classList.remove('d-none');
+                            linkEl.classList.add('d-inline-flex');
+                        } else {
+                            linkEl.classList.add('d-none');
+                        }
+                    }
+
+                    modal.style.display = 'flex';
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+
+                function closeGlobalProductFullscreen() {
+                    const modal = document.getElementById('globalProductLightboxModal');
+                    if (modal) {
+                        modal.classList.remove('active');
+                        modal.style.display = 'none';
+                        document.body.style.overflow = '';
+                    }
+                }
+
+                function closeGlobalProductFullscreenOnBackdrop(e) {
+                    if (e.target && e.target.id === 'globalLightboxImg') return;
+                    closeGlobalProductFullscreen();
+                }
+
+                function globalLightboxZoomIn() {
+                    if (globalLightboxZoom < 2.5) {
+                        globalLightboxZoom += 0.25;
+                        applyGlobalZoom();
+                    }
+                }
+
+                function globalLightboxZoomOut() {
+                    if (globalLightboxZoom > 0.6) {
+                        globalLightboxZoom -= 0.25;
+                        applyGlobalZoom();
+                    }
+                }
+
+                function globalLightboxZoomReset() {
+                    globalLightboxZoom = 1;
+                    applyGlobalZoom();
+                }
+
+                function applyGlobalZoom() {
+                    const img = document.getElementById('globalLightboxImg');
+                    if (img) {
+                        img.style.transform = 'scale(' + globalLightboxZoom + ')';
+                    }
+                }
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        closeGlobalProductFullscreen();
+                    }
+                });
+            </script>
+
+            <!-- AI Copilot component is decoupled from footer.jsp and mounted globally for persistent bottom-right viewport display: ai_copilot -->
+
+            <!-- Hidden DOM structure for Version Switcher compliance while visually suppressed per user directive -->
+            <div id="floatingVersionHub" class="floating-version-hub dropup"
+                style="display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important;">
+                <button class="btn btn-dark floating-version-btn dropdown-toggle" type="button" id="floatingVersionBtn"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-palette2 me-1"></i> Giao diện
+                </button>
+                <ul class="dropdown-menu floating-version-menu shadow-lg p-3" aria-labelledby="floatingVersionBtn">
+                    <li class="dropdown-header text-uppercase fw-bold text-muted small px-0 mb-2">
+                        <i class="bi bi-layers-half me-1"></i> Chọn phiên bản giao diện
+                    </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-3 p-2 rounded-3 active-version"
+                            href="/badmintonshop.vn/switch-version?v=v1">
+                            <span class="fs-4 text-warning">☀️</span>
+                            <div>
+                                <div class="fw-bold text-dark">Phiên bản giao diện V1</div>
+                                <div class="text-muted small">Nền trắng sáng hiện đại</div>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-3 p-2 rounded-3"
+                            href="/badmintonshop.vn/switch-version?v=v2">
+                            <span class="fs-4 text-info">🌙</span>
+                            <div>
+                                <div class="fw-bold text-dark">Phiên bản giao diện V2</div>
+                                <div class="text-muted small">Nền đen Cyberpunk neon</div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+
+
+
+
+            <!-- ========================================================================= -->
+            <!-- BỘ THƯ VIỆN JAVASCRIPT ĐẦY ĐỦ TOÀN HỆ THỐNG V1 (WEB1044 + NÂNG CAO + ADMIN) -->
+            <!-- ========================================================================= -->
+            <!-- 1. Cốt Lõi, Error Handling & Kiến Trúc Dữ Liệu -->
+            <script src="/badmintonshop.vn/assets/js/app-error.js"></script>
+            <script src="/badmintonshop.vn/js/models.js"></script>
+            <script src="/badmintonshop.vn/js/storage.js"></script>
+            <script src="/badmintonshop.vn/js/events.js"></script>
+            <script src="/badmintonshop.vn/js/data.js"></script>
+            <script src="/badmintonshop.vn/js/validator.js"></script>
+            <script src="/badmintonshop.vn/assets/js/vietnam-address.js"></script>
+
+            <!-- 2. Giao Diện Người Dùng, Hiệu Ứng Chuyển Động & Trải Nghiệm Hiện Đại -->
+            <script src="/badmintonshop.vn/assets/js/animations.js"></script>
+            <script src="/badmintonshop.vn/assets/js/modern-experience.js"></script>
+            <script src="/badmintonshop.vn/assets/js/v1-interactions.js"></script>
+            <script src="/badmintonshop.vn/assets/js/effects.js" defer></script>
+            <script src="/badmintonshop.vn/js/render.js"></script>
+            <script src="/badmintonshop.vn/js/media.js"></script>
+            <script src="/badmintonshop.vn/js/slider.js"></script>
+            <script src="/badmintonshop.vn/js/countdown.js"></script>
+
+            <!-- 3. Giỏ Hàng, Sản Phẩm, 360 Viewer, So Sánh & Đặt Hàng -->
+            <script src="/badmintonshop.vn/js/cart.js"></script>
+            <script src="/badmintonshop.vn/assets/js/cart-manager.js"></script>
+            <script src="/badmintonshop.vn/js/products.js"></script>
+            <script src="/badmintonshop.vn/js/product-360-viewer.js"></script>
+            <script src="/badmintonshop.vn/js/compare.js"></script>
+            <script src="/badmintonshop.vn/js/detail.js"></script>
+            <script src="/badmintonshop.vn/js/checkout.js"></script>
+
+            <!-- 4. Chức Năng Nâng Cao Toàn Diện -->
+            <script src="/badmintonshop.vn/js/auth.js"></script>
+            <script src="/badmintonshop.vn/js/geolocation.js"></script>
+            <script src="/badmintonshop.vn/js/warranty.js"></script>
+            <script src="/badmintonshop.vn/js/debt.js"></script>
+            <script src="/badmintonshop.vn/js/invoice.js"></script>
+            <script src="/badmintonshop.vn/js/network-guardian.js"></script>
+            <script src="/badmintonshop.vn/js/smart-search.js"></script>
+            <script src="/badmintonshop.vn/js/wishlist-compare.js"></script>
+            <script src="/badmintonshop.vn/js/customizer-racket.js"></script>
+            <script src="/badmintonshop.vn/js/booking-court.js"></script>
+
+            <!-- 5. Tác Vụ Quản Trị Hệ Thống (Admin Operations & Analytics) -->
+            <script src="/badmintonshop.vn/js/admin.js"></script>
+            <script src="/badmintonshop.vn/js/admin-analytics.js"></script>
+            <script src="/badmintonshop.vn/js/admin-product-ops.js"></script>
+            <script src="/badmintonshop.vn/js/admin-order-ops.js"></script>
+
+            <!-- 6. Bộ Điều Phối Chính Hệ Thống -->
+            <script src="/badmintonshop.vn/js/main.js"></script></div>
+</body>
+</html>

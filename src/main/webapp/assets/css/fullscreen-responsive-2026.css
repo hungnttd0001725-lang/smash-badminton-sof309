@@ -1,0 +1,487 @@
+/* ==============================================================================
+   ENTERPRISE FULL SCREEN AUTO MAX WIDTH SYSTEM (ISO/IEC 25010 STANDARD)
+   Loại bỏ hoàn toàn co cụm hẹp (1140px/1200px) - Tận dụng 100% không gian màn hình
+   ============================================================================== */
+
+html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box;
+}
+
+/* Biến đổi toàn bộ Container thành Fluid Full-Width tràn viền có khoảng đệm co giãn */
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl,
+.container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: clamp(1rem, 2.5vw, 3.5rem) !important;
+    padding-right: clamp(1rem, 2.5vw, 3.5rem) !important;
+    box-sizing: border-box !important;
+}
+
+/* Lưới hiển thị Full Screen cho Admin Dashboard */
+.admin-shell,
+.admin-wrapper,
+.main-viewport,
+.admin-main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.table-responsive,
+.table-container-apex {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+/* Grid sản phẩm tự động co giãn 5 - 6 cột trên màn hình siêu rộng */
+@media (min-width: 1400px) {
+    .row-cols-xxl-5 > * {
+        flex: 0 0 auto;
+        width: 20%;
+    }
+    .row-cols-xxl-6 > * {
+        flex: 0 0 auto;
+        width: 16.666667%;
+    }
+}
+
+/* Capsule Version Switcher trên Header */
+.version-switcher-capsule {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 9999px;
+    padding: 2px 4px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.version-pill-btn {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #94a3b8;
+}
+
+.version-pill-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.version-pill-btn.active {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+
+/* Badge Role Technician High Contrast Fix */
+.badge-role-technician {
+    background: rgba(245, 158, 11, 0.15) !important;
+    color: #b45309 !important;
+    border: 1px solid rgba(245, 158, 11, 0.4) !important;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    padding: 6px 12px !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+}
+
+[data-theme="dark"] .badge-role-technician {
+    color: #fbbf24 !important;
+    background: rgba(245, 158, 11, 0.2) !important;
+    border-color: rgba(245, 158, 11, 0.5) !important;
+    text-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+/* ==============================================================================
+   ADMIN SHELL 2-COLUMN FULL-WIDTH LAYOUT SYSTEM (100% VIEWPORT COVERAGE)
+   Cột trái: Sidebar cố định 260px - Cột phải: Giao diện xử lý chiếm trọn 100%
+   ============================================================================== */
+.admin-shell {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+@media (min-width: 992px) {
+    .admin-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        width: 260px !important;
+        min-width: 260px !important;
+        max-width: 260px !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        z-index: 1030 !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    .admin-main-wrap {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+        min-width: 0 !important;
+        min-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+        flex: 1 1 auto !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        position: fixed !important;
+        left: -280px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+        width: 260px !important;
+        height: 100vh !important;
+        z-index: 1060 !important;
+        transition: left 0.3s ease !important;
+    }
+
+    .admin-sidebar.show {
+        left: 0 !important;
+    }
+
+    .admin-main-wrap {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        min-height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+}
+
+.navbar-admin-vip {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1025 !important;
+    width: 100% !important;
+}
+
+/* ==============================================================================
+   KHẮC PHỤC TRIỆT ĐỂ TRÀN MÀN HÌNH BÊN PHẢI (ZERO RIGHT-EDGE OVERFLOW ENGINE)
+   Áp dụng quy tắc Flexbox Constraint & Overflow Clipping chuẩn quốc tế 2026
+   ============================================================================== */
+html, body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.admin-shell {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (min-width: 992px) {
+    .admin-main-wrap {
+        margin-left: 260px !important;
+        width: calc(100% - 260px) !important;
+        max-width: calc(100% - 260px) !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: clip !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .admin-main-wrap {
+        margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: clip !important;
+    }
+}
+
+.admin-main-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+    padding: clamp(1rem, 2vw, 2.25rem) !important;
+}
+
+/* Khóa chặt toàn bộ Hero Banners và hiệu ứng Glowing Orbs để không bao giờ tràn lề phải */
+.admin-hero-banner,
+.admin-hero-banner-vip,
+[class*="hero-banner"],
+.hero-banner-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.ambient-glow-orb-emerald,
+.ambient-glow-orb-gold,
+[class*="ambient-glow-orb"] {
+    max-width: 100% !important;
+    pointer-events: none !important;
+    overflow: hidden !important;
+}
+
+/* Loại bỏ hoàn toàn âm margin của Bootstrap Grid gây tràn lề */
+.admin-main-wrap .row,
+.admin-main-content .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.admin-main-wrap .row > [class*="col-"],
+.admin-main-content .row > [class*="col-"] {
+    padding-right: calc(var(--bs-gutter-x, 1.5rem) * 0.5) !important;
+    padding-left: calc(var(--bs-gutter-x, 1.5rem) * 0.5) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Đảm bảo bảng dữ liệu cuộn mượt nội bộ, không bao giờ đội kích thước container cha */
+.table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    border-radius: 14px;
+    box-sizing: border-box !important;
+}
+
+.card,
+.card-apex,
+.admin-glass-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* ==============================================================================
+   NÂNG CẤP TOÀN BỘ GIAO DIỆN V2 ĐỒNG BỘ NỀN ĐEN - TUYỆT ĐỐI KHÔNG CÓ MÀU TRẮNG
+   GIAO DIỆN HIỆN ĐẠI, CHUYÊN NGHIỆP, VIP PRO CYBER LUXURY 2026
+   ============================================================================== */
+body.cyber-body,
+body.cyber-v2-body,
+.cyber-version,
+[data-version="v2"],
+body[data-theme="dark"] {
+    background: #060911 !important;
+    background-color: #060911 !important;
+    color: #f8fafc !important;
+}
+
+/* Khử triệt để mọi class bg-white, bg-light, bg-white-override trong V2 */
+body.cyber-body .bg-white,
+body.cyber-body .bg-light,
+body.cyber-body .bg-white-override,
+body.cyber-v2-body .bg-white,
+body.cyber-v2-body .bg-light,
+[data-version="v2"] .bg-white,
+[data-version="v2"] .bg-light {
+    background: rgba(15, 23, 42, 0.88) !important;
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Biến toàn bộ Card trong V2 thành Cyber Luxury Dark Glassmorphism */
+body.cyber-body .card,
+body.cyber-body .card-apex,
+body.cyber-body .admin-glass-card,
+body.cyber-v2-body .card,
+body.cyber-v2-body .card-apex,
+body.cyber-v2-body .admin-glass-card,
+[data-version="v2"] .card,
+[data-version="v2"] .card-apex,
+[data-version="v2"] .admin-glass-card {
+    background: rgba(15, 23, 42, 0.85) !important;
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 18px !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    color: #f8fafc !important;
+}
+
+/* Card Header & Footer trong V2 */
+body.cyber-body .card-header,
+body.cyber-body .card-footer,
+body.cyber-v2-body .card-header,
+body.cyber-v2-body .card-footer,
+[data-version="v2"] .card-header,
+[data-version="v2"] .card-footer {
+    background: rgba(11, 18, 33, 0.95) !important;
+    background-color: rgba(11, 18, 33, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+/* Đổi toàn bộ chữ text-dark thành text-white sáng rõ trong V2 */
+body.cyber-body .text-dark,
+body.cyber-body h1, body.cyber-body h2, body.cyber-body h3, 
+body.cyber-body h4, body.cyber-body h5, body.cyber-body h6,
+body.cyber-v2-body .text-dark,
+[data-version="v2"] .text-dark {
+    color: #ffffff !important;
+}
+
+/* Phụ đề muted, secondary trong V2 */
+body.cyber-body .text-muted,
+body.cyber-body .text-secondary,
+body.cyber-v2-body .text-muted,
+body.cyber-v2-body .text-secondary,
+[data-version="v2"] .text-muted,
+[data-version="v2"] .text-secondary {
+    color: #94a3b8 !important;
+}
+
+/* Bảng dữ liệu trong V2 */
+body.cyber-body .table,
+body.cyber-body .table-apex,
+body.cyber-v2-body .table,
+body.cyber-v2-body .table-apex,
+[data-version="v2"] .table,
+[data-version="v2"] .table-apex {
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: transparent !important;
+}
+
+body.cyber-body .table-light,
+body.cyber-body .table thead th,
+body.cyber-body .table-apex th,
+body.cyber-v2-body .table-light,
+body.cyber-v2-body .table thead th,
+body.cyber-v2-body .table-apex th,
+[data-version="v2"] .table-light,
+[data-version="v2"] .table thead th,
+[data-version="v2"] .table-apex th {
+    background: rgba(15, 23, 42, 0.95) !important;
+    background-color: rgba(15, 23, 42, 0.95) !important;
+    color: #34d399 !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+
+body.cyber-body .table tbody tr,
+body.cyber-body .table-apex tbody tr,
+body.cyber-v2-body .table tbody tr,
+body.cyber-v2-body .table-apex tbody tr,
+[data-version="v2"] .table tbody tr,
+[data-version="v2"] .table-apex tbody tr {
+    background-color: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+body.cyber-body .table tbody tr:hover,
+body.cyber-body .table-apex tbody tr:hover,
+body.cyber-v2-body .table tbody tr:hover,
+body.cyber-v2-body .table-apex tbody tr:hover,
+[data-version="v2"] .table tbody tr:hover,
+[data-version="v2"] .table-apex tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    color: #ffffff !important;
+}
+
+body.cyber-body .table td,
+body.cyber-body .table-apex td,
+body.cyber-v2-body .table td,
+body.cyber-v2-body .table-apex td,
+[data-version="v2"] .table td,
+[data-version="v2"] .table-apex td {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    color: #e2e8f0 !important;
+}
+
+/* Form Controls & Inputs trong V2 */
+body.cyber-body .form-control,
+body.cyber-body .form-select,
+body.cyber-v2-body .form-control,
+body.cyber-v2-body .form-select,
+[data-version="v2"] .form-control,
+[data-version="v2"] .form-select {
+    background: rgba(15, 23, 42, 0.8) !important;
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+body.cyber-body .input-group-text,
+body.cyber-v2-body .input-group-text,
+[data-version="v2"] .input-group-text {
+    background: rgba(30, 41, 59, 0.85) !important;
+    background-color: rgba(30, 41, 59, 0.85) !important;
+    color: #94a3b8 !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Modals trong V2 */
+body.cyber-body .modal-content,
+body.cyber-v2-body .modal-content,
+[data-version="v2"] .modal-content {
+    background: rgba(15, 23, 42, 0.98) !important;
+    background-color: rgba(15, 23, 42, 0.98) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    color: #ffffff !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+}
+
+body.cyber-body .modal-header,
+body.cyber-body .modal-footer,
+body.cyber-v2-body .modal-header,
+body.cyber-v2-body .modal-footer,
+[data-version="v2"] .modal-header,
+[data-version="v2"] .modal-footer {
+    background: rgba(11, 18, 33, 0.95) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}

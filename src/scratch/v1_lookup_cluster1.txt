@@ -1,0 +1,18 @@
+<!-- Cluster 1: Customer Profile (Blue) -->
+                                    <div class="col-lg-4">
+                                        <div class="mst-cluster-card eff-card-3d-tilt mst-cluster-blue">
+                                            <div class="mst-cluster-title text-primary">
+                                                <i class="bi bi-person-circle fs-5"></i> 1. Hồ Sơ Khách Hàng
+                                            </div>
+                                            <div class="d-flex flex-column gap-2 small">
+                                                <div>
+                                                    <span class="text-secondary d-block">Họ và tên:</span>
+                                                    <strong
+                                                        class="text-dark fs-6">${fn:escapeXml(fn:trim(fn:replace(mstOwner.hoTen, '(Khách Hàng)', '')))}</strong>
+                                                </div>
+                                                <div>
+                                                    <span class="text-secondary d-block">Mã định danh khách hàng:</span>
+                                                    <span
+                                                        class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-2.5 py-1 font-mono fw-bold">
+                                                        KH${String.format("%05d", mstOwner.maNguoiDung)}
+           

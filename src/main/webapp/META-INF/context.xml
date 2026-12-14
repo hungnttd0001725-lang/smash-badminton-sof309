@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Tomcat Context Configuration — UTF-8 Encoding Fix
+    useBodyEncodingForURI: Dung encoding cua body (UTF-8) cho ca URI parameters
+    Khac phuc loi hien thi tieng Viet tren tat ca cac trang
+-->
+<Context path="/badmintonshop.vn" useBodyEncodingForURI="true">
+  <Loader delegate="true"/>
+</Context>

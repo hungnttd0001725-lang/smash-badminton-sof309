@@ -1,0 +1,8 @@
+<!-- Avatar Khách hàng gắn với ID -->
+                                            <div class="d-flex align-items-center gap-3 mb-3 pb-2.5 border-bottom">
+                                                <c:set var="lookCustAvatar" value="${pageContext.request.contextPath}/assets/img/profile/${hoaDon.maNguoiDung != null ? hoaDon.maNguoiDung : 2}_datnguyen.jpg" />
+                                                <c:set var="lookCustFallback" value="https://ui-avatars.com/api/?name=${fn:escapeXml(hoaDon.tenKhachHang)}&background=059669&color=fff&bold=true" />
+                                                <img src="${lookCustAvatar}" class="rounded-circle shadow-xs border border-2 border-primary-subtle flex-shrink-0" width="46" height="46" style="width: 46px !important; height: 46px !important; object-fit: cover !important;" alt="${fn:escapeXml(hoaDon.tenKhachHang)}" onerror="this.onerror=null;this.src='${lookCustFallback}';">
+                                                <div>
+                                                    <h6 class="mb-0 fw-bold text-dark">${fn:escapeXml(hoaDon.tenKhachHang)}</h6>
+                                                    <span class="badge bg-primar

@@ -1,0 +1,1262 @@
+/**
+ * ============================================================================
+ * SMASH BADMINTON - MODERN EXPERIENCE 2026 DESIGN SUITE
+ * ============================================================================
+ * 1. 100% Fullscreen Fluid Engine (All Pages 100% Width, Zero Boxed Clutter)
+ * 2. Crystal-Clear Contrast Guardian (Zero Color Overlap, WCAG AAA Readability)
+ * 3. World-Class Luxury Product Cards (Pristine Surfaces, High-Contrast Typography)
+ * 4. Micro-Interactions, Smooth Spring Physics & Toast Notification System
+ * ============================================================================
+ */
+
+@charset "UTF-8";
+
+/* ── 1. GLOBAL TYPOGRAPHY & FONT SMOOTHING ── */
+html, body {
+    text-rendering: optimizeLegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11" !important;
+}
+
+/* ── 2. 100% FULLSCREEN FLUID VIEWPORT ENGINE ── */
+html, body, #root, .app-root, .main-layout,
+.page-wrapper, .main-wrapper, .site-wrapper,
+main, section, header, footer,
+.premium-header, .topbar, .middle-header, .nav-main,
+.bs-footer, .footer-trust-bar, .footer-body, .footer-meta-bar, .footer-bottom,
+.container,
+.container-fluid,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl,
+.container-fluid-px,
+[class*="container"]:not(.modal-dialog):not(.modal-content):not(.dropdown-menu):not(.tooltip):not(.popover) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.container,
+.container-fluid,
+.container-fluid-px,
+[class*="container"]:not(.modal-dialog):not(.modal-content):not(.dropdown-menu):not(.tooltip):not(.popover) {
+    padding-left: clamp(1rem, 2.8vw, 3.5rem) !important;
+    padding-right: clamp(1rem, 2.8vw, 3.5rem) !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* ── 3. CRYSTAL-CLEAR TEXT & CONTRAST GUARDIAN (ZERO COLOR BLEED) ── */
+/* Elimination of harsh neon rainbow backgrounds on cards & components (Light Mode V1 Only) */
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .card-product,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vibe-glass-card {
+    background: #ffffff !important;
+    border: 1px solid rgba(226, 232, 240, 0.95) !important;
+    border-radius: 20px !important;
+    padding: 14px !important;
+    text-align: center !important;
+    transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    position: relative !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03) !important;
+    overflow: hidden !important;
+}
+
+/* Animated Smooth Moving Background on Card Hover (Light mode only) */
+@keyframes cardInteriorMeshMove {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .card-product:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vibe-glass-card:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:nth-child(n):hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:nth-child(n):hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:nth-child(n):hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card:nth-child(n):hover {
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #ecfdf5 25%,
+        #e0f2fe 50%,
+        #f3e8ff 75%,
+        #ffffff 100%
+    ) !important;
+    background-size: 250% 250% !important;
+    animation: cardInteriorMeshMove 3.5s ease infinite !important;
+    border-color: #10b981 !important;
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.12), 0 0 0 2px #10b981, 0 8px 25px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* Product Image Display Stage - Pure White Stage (Light mode only) */
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:nth-child(n),
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:nth-child(n),
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:nth-child(n),
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card:nth-child(n) {
+    background: #ffffff !important;
+}
+
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom .product-img-wrapper,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card .product-img-wrapper,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk .product-img-wrapper,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card .product-img-wrapper,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .card-product .product-img-wrapper {
+    background: #ffffff !important;
+    border: 1px solid rgba(241, 245, 249, 0.95) !important;
+    border-radius: 14px !important;
+    height: 185px !important;
+    min-height: 185px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-bottom: 12px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    transition: background-color 0.3s ease !important;
+}
+
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:hover .product-img-wrapper,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:hover .product-img-wrapper,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:hover .product-img-wrapper {
+    background: #ffffff !important;
+    box-shadow: inset 0 -4px 16px rgba(16, 185, 129, 0.05) !important;
+}
+
+.product-img-mk,
+.product-img-wrapper img,
+.product-image-container img {
+    max-width: 90% !important;
+    max-height: 170px !important;
+    object-fit: contain !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.product-card-custom:hover .product-img-mk,
+.vip-product-card:hover .product-img-mk,
+.product-card-mk:hover .product-img-mk,
+.product-card-custom:hover img {
+    transform: scale(1.08) !important;
+}
+
+/* Card Body & Typography - 100% Readable, High-Contrast */
+.product-card-custom .card-body,
+.vip-product-card .card-body,
+.product-card-mk .card-body {
+    background: transparent !important;
+    border-top: none !important;
+    padding: 0.5rem 0.25rem !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-title,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-title-mk,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card .card-title a {
+    color: #0f172a !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.45 !important;
+    text-shadow: none !important;
+    text-decoration: none !important;
+    margin-bottom: 8px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    height: 2.7rem !important;
+    text-align: left !important;
+    transition: color 0.2s ease !important;
+}
+
+/* Rê chuột vào thẻ: Chữ chuyển sang màu xanh ngọc bích đậm nét, tuyệt đối KHÔNG MÀU TRẮNG (Light Mode Only) */
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:hover .product-title,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:hover .product-title,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:hover .product-title,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card:hover .product-title,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:hover .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:hover .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:hover .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card:hover .card-title a,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-title:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-title-mk:hover,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .card-title a:hover {
+    color: #047857 !important;
+    text-shadow: none !important;
+}
+
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-price-value,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-price-mk,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-price {
+    font-size: 1.18rem !important;
+    font-weight: 800 !important;
+    color: #059669 !important;
+    text-shadow: none !important;
+    background: none !important;
+    -webkit-text-fill-color: #059669 !important;
+    margin-bottom: 0 !important;
+    text-align: left !important;
+    letter-spacing: -0.3px !important;
+}
+
+/* Giá tiền khi rê chuột: Xanh đậm sắc sảo (Light Mode Only) */
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:hover .product-price-value,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .vip-product-card:hover .product-price-value,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:hover .product-price-value,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card:hover .product-price-value,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-mk:hover .product-price-mk,
+html:not([data-theme="dark"]):not([data-version="v2"]) body:not(.cyber-body) .product-card-custom:hover .product-price-mk {
+    color: #047857 !important;
+    -webkit-text-fill-color: #047857 !important;
+    text-shadow: none !important;
+}
+
+/* Disable the distracting multi-color pseudo elements */
+.product-card-custom::before,
+.vip-product-card::before,
+.product-card-mk::before,
+.product-card::before,
+.card-product::before,
+.vibe-glass-card::before {
+    display: none !important;
+}
+
+.product-card-custom::after,
+.vip-product-card::after,
+.product-card-mk::after,
+.product-card::after,
+.card-product::after,
+.vibe-glass-card::after {
+    display: none !important;
+}
+
+/* ── 4. DARK THEME PRODUCT CARDS & TEXT READABILITY ── */
+[data-theme="dark"] .product-card-custom,
+[data-theme="dark"] .vip-product-card,
+[data-theme="dark"] .product-card-mk,
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .card-product,
+[data-theme="dark"] .vibe-glass-card,
+.cyber-body .product-card-custom,
+.cyber-body .vip-product-card,
+.cyber-body .product-card-mk,
+.cyber-body .product-card,
+.cyber-body .card-product,
+.cyber-body .vibe-glass-card,
+[data-version="v2"] .vip-product-card,
+[data-version="v2"] .product-card-custom {
+    background: linear-gradient(165deg, #111a2e 0%, #0d1527 50%, #090e1a 100%) !important;
+    border: 1.5px solid rgba(16, 185, 129, 0.25) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+[data-theme="dark"] .product-card-custom:hover,
+[data-theme="dark"] .vip-product-card:hover,
+[data-theme="dark"] .product-card-mk:hover,
+[data-theme="dark"] .product-card:hover,
+[data-theme="dark"] .vip-product-card:nth-child(n):hover,
+[data-theme="dark"] .product-card-custom:nth-child(n):hover,
+.cyber-body .product-card-custom:hover,
+.cyber-body .vip-product-card:hover,
+.cyber-body .product-card-mk:hover,
+.cyber-body .product-card:hover,
+.cyber-body .vip-product-card:nth-child(n):hover,
+.cyber-body .product-card-custom:nth-child(n):hover,
+[data-version="v2"] .vip-product-card:hover,
+[data-version="v2"] .vip-product-card:nth-child(n):hover,
+[data-version="v2"] .product-card-custom:hover,
+[data-version="v2"] .product-card-custom:nth-child(n):hover {
+    background: linear-gradient(165deg, #15223e 0%, #101b33 50%, #0b1224 100%) !important;
+    border-color: #10b981 !important;
+    transform: translateY(-8px) scale(1.02) !important;
+    box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.85), 0 0 0 2px rgba(16, 185, 129, 0.6), 0 0 30px rgba(16, 185, 129, 0.4) !important;
+}
+
+[data-theme="dark"] .product-card-custom .product-img-wrapper,
+[data-theme="dark"] .vip-product-card .product-img-wrapper,
+[data-theme="dark"] .product-card-mk .product-img-wrapper,
+.cyber-body .vip-product-card .product-img-wrapper,
+.cyber-body .product-card-custom .product-img-wrapper,
+[data-version="v2"] .product-card-custom .product-img-wrapper,
+[data-version="v2"] .vip-product-card .product-img-wrapper {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+    padding: 10px !important;
+    border-radius: 16px 16px 0 0 !important;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="dark"] .vip-product-card:hover .product-img-wrapper,
+.cyber-body .vip-product-card:hover .product-img-wrapper,
+[data-version="v2"] .vip-product-card:hover .product-img-wrapper,
+[data-version="v2"] .product-card-custom:hover .product-img-wrapper {
+    background: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+[data-theme="dark"] .product-card-custom .card-body,
+[data-theme="dark"] .vip-product-card .card-body,
+[data-theme="dark"] .product-card-mk .card-body,
+.cyber-body .vip-product-card .card-body,
+.cyber-body .product-card-custom .card-body,
+[data-version="v2"] .vip-product-card .card-body {
+    background: transparent !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-theme="dark"] .vip-product-card:hover .card-body,
+.cyber-body .vip-product-card:hover .card-body,
+[data-version="v2"] .vip-product-card:hover .card-body {
+    background: transparent !important;
+    border-top: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-theme="dark"] .product-title,
+[data-theme="dark"] .product-title-mk,
+[data-theme="dark"] .product-card-custom .card-title a,
+[data-theme="dark"] .vip-product-card .card-title a,
+[data-theme="dark"] .product-card-mk .card-title a {
+    color: #f8fafc !important;
+    text-shadow: none !important;
+}
+
+[data-theme="dark"] .product-title:hover,
+[data-theme="dark"] .product-title-mk:hover,
+[data-theme="dark"] .card-title a:hover {
+    color: #34d399 !important;
+}
+
+[data-theme="dark"] .product-price-value,
+[data-theme="dark"] .product-price-mk,
+[data-theme="dark"] .product-price {
+    color: #34d399 !important;
+    -webkit-text-fill-color: #34d399 !important;
+}
+
+/* ── 5. DROPDOWN MENUS (CRYSTAL CLEAR, ZERO OVERLAP) ── */
+.dropdown-menu {
+    margin-top: 10px !important;
+    background: #ffffff !important;
+    border: 1px solid rgba(226, 232, 240, 0.95) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(0,0,0,0.04) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    padding: 8px !important;
+    z-index: 9999 !important;
+}
+
+.dropdown-item {
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    padding: 9px 14px !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: transparent !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: rgba(16, 185, 129, 0.08) !important;
+    color: #047857 !important;
+    transform: translateX(4px) !important;
+    box-shadow: none !important;
+}
+
+.dropdown-item:hover i,
+.dropdown-item:focus i {
+    color: #059669 !important;
+    transform: scale(1.12);
+    transition: transform 0.2s;
+}
+
+.dropdown-item:active,
+.dropdown-item.active {
+    background: rgba(16, 185, 129, 0.14) !important;
+    color: #047857 !important;
+    font-weight: 700 !important;
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background: rgba(15, 23, 42, 0.98) !important;
+    border: 1px solid rgba(51, 65, 85, 0.85) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255,255,255,0.06) !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus {
+    background: rgba(16, 185, 129, 0.18) !important;
+    color: #34d399 !important;
+    transform: translateX(4px) !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover i,
+[data-theme="dark"] .dropdown-item:focus i {
+    color: #34d399 !important;
+}
+
+/* ── 6. LIVE SEARCH PREVIEW POPUP ── */
+.live-search-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+    z-index: 1050;
+    max-height: 480px;
+    overflow-y: auto;
+    padding: 10px;
+    display: none;
+    animation: dropInSmooth 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-theme="dark"] .live-search-dropdown {
+    background: #1e293b;
+    border-color: rgba(51, 65, 85, 0.9);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.live-search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #0f172a;
+    transition: all 0.2s ease;
+}
+
+.live-search-item:hover {
+    background: rgba(16, 185, 129, 0.08);
+    transform: translateX(4px);
+}
+
+[data-theme="dark"] .live-search-item {
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .live-search-item:hover {
+    background: rgba(16, 185, 129, 0.18);
+}
+
+.live-search-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 2px;
+}
+
+[data-theme="dark"] .live-search-thumb {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+/* ── 7. INTERACTIVE TOAST NOTIFICATION SUITE ── */
+.smash-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    max-width: 420px;
+    width: calc(100vw - 48px);
+}
+
+.smash-toast {
+    pointer-events: auto;
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    border-radius: 14px;
+    box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.18);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.smash-toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.smash-toast.toast-success { border-left: 5px solid #10b981; }
+.smash-toast.toast-error   { border-left: 5px solid #ef4444; }
+.smash-toast.toast-info    { border-left: 5px solid #0284c7; }
+.smash-toast.toast-warning { border-left: 5px solid #f59e0b; }
+
+[data-theme="dark"] .smash-toast {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+    box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.65);
+}
+
+.smash-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: #10b981;
+    animation: toastTimer linear forwards;
+}
+
+@keyframes toastTimer {
+    from { width: 100%; }
+    to   { width: 0%; }
+}
+
+/* ── 8. CIRCULAR SCROLL-TO-TOP PROGRESS BUTTON ── */
+.scroll-progress-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1040;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-progress-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.scroll-progress-btn:hover {
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 16px 32px -4px rgba(16, 185, 129, 0.35);
+}
+
+.scroll-progress-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: rotate(-90deg);
+}
+
+.scroll-progress-circle-bg {
+    fill: none;
+    stroke: #e2e8f0;
+    stroke-width: 3;
+}
+
+.scroll-progress-circle {
+    fill: none;
+    stroke: #10b981;
+    stroke-width: 3.5;
+    stroke-dasharray: 138;
+    stroke-dashoffset: 138;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.1s;
+}
+
+.scroll-progress-icon {
+    color: #0f172a;
+    font-size: 1.15rem;
+    position: relative;
+    z-index: 2;
+}
+
+[data-theme="dark"] .scroll-progress-btn {
+    background: #1e293b;
+    box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .scroll-progress-circle-bg {
+    stroke: #334155;
+}
+
+[data-theme="dark"] .scroll-progress-icon {
+    color: #f8fafc;
+}
+
+/* ── 9. SCROLL REVEAL ANIMATIONS ── */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── 10. MICRO-INTERACTION BUTTONS & BADGES ── */
+.btn-card-add-cart {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3) !important;
+    cursor: pointer;
+}
+
+.btn-card-add-cart:hover {
+    transform: scale(1.15) !important;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45) !important;
+    background: linear-gradient(135deg, #047857 0%, #059669 100%) !important;
+}
+
+.cart-bounce {
+    animation: cartBounceAnim 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes cartBounceAnim {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.35) rotate(-8deg); }
+    70%  { transform: scale(0.92) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+}
+
+
+/* ============================================================================
+ * 11. ULTIMATE V1 VISIBILITY & ULTRA-SMOOTH MOTION GUARDIAN (2026 EDITION)
+ * Tối ưu hóa 100% độ sắc nét toàn bộ chữ, loại bỏ hiện tượng mờ/chìm màu.
+ * ============================================================================ */
+
+:root {
+    --v1-text-primary: #0F172A;
+    --v1-text-secondary: #334155;
+    --v1-text-muted: #475569;
+    --v1-emerald-crisp: #047857;
+    --v1-price-emerald: #059669;
+}
+
+[data-theme="dark"] {
+    --v1-text-primary: #FFFFFF;
+    --v1-text-secondary: #E2E8F0;
+    --v1-text-muted: #94A3B8;
+    --v1-emerald-crisp: #10B981;
+    --v1-price-emerald: #34D399;
+}
+
+/* Tăng cường độ nét của toàn bộ phông chữ trên mọi thành phần giao diện V1 */
+body, h1, h2, h3, h4, h5, h6, p, span, a, label, input, button, select, textarea {
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+/* Đảm bảo toàn bộ tiêu đề thẻ sản phẩm luôn đậm, nổi bật và thấy rõ 100% */
+.product-card .card-title,
+.product-card-custom .card-title,
+.vip-product-card .card-title,
+.product-title,
+.product-title-mk,
+.product-name {
+    color: var(--v1-text-primary) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.2px !important;
+}
+
+/* Giá tiền luôn sáng rực, tương phản cao trên cả nền sáng và nền tối */
+.product-price,
+.product-price-value,
+.product-price-mk,
+.price-tag,
+.fw-bold.text-danger,
+.text-emerald {
+    font-weight: 900 !important;
+    letter-spacing: -0.5px !important;
+    color: var(--v1-price-emerald) !important;
+    -webkit-text-fill-color: var(--v1-price-emerald) !important;
+}
+
+/* Nhãn thông số và badge rõ ràng */
+.spec-badge, .badge-filter, .product-badge {
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+}
+
+/* Hiệu ứng chuyển động mượt mà 60fps khi tương tác thẻ */
+.product-card,
+.product-card-custom,
+.vip-product-card,
+.service-card,
+.booking-card {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.product-card:hover,
+.product-card-custom:hover,
+.vip-product-card:hover {
+    transform: translateY(-6px) scale(1.015) !important;
+    box-shadow: 0 20px 35px -10px rgba(15, 23, 42, 0.15), 0 0 0 1.5px var(--v1-price-emerald) !important;
+}
+
+
+/* ============================================================================
+ * 12. V1 ANTI-OCCLUSION & HIGH-CONTRAST MODERN STYLING (CHỐNG CHE CHỮ 100%)
+ * Khắc phục dứt điểm lỗi mép trên che khuất chữ, tối ưu hóa hiển thị sắc nét.
+ * ============================================================================ */
+
+/* Khoảng đệm an toàn tuyệt đối chống che chữ cho trang giỏ hàng và các trang V1 */
+.cart-page-wrapper,
+.v1-page-container {
+    padding-top: 36px !important;
+    margin-top: 15px !important;
+    position: relative;
+    z-index: 5;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* Tiêu đề chính to rõ, tương phản cao, không bao giờ bị cắt chữ */
+.cart-main-heading,
+.v1-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 2.25rem !important;
+    font-weight: 900 !important;
+    color: #0f172a !important;
+    letter-spacing: -0.03em;
+    line-height: 1.35 !important;
+    margin-top: 0 !important;
+    margin-bottom: 6px !important;
+}
+
+[data-theme="dark"] .cart-main-heading,
+[data-theme="dark"] .v1-page-heading {
+    color: #ffffff !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.cart-sub-heading {
+    font-size: 1rem;
+    color: #475569 !important;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+[data-theme="dark"] .cart-sub-heading {
+    color: #94a3b8 !important;
+}
+
+/* Banner Vận chuyển Hỏa tốc */
+.shipping-banner-card {
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+    border: 1.5px solid #a7f3d0;
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.08);
+}
+
+[data-theme="dark"] .shipping-banner-card {
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.4) 0%, rgba(6, 95, 70, 0.3) 100%);
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+.shipping-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.shipping-bolt-icon {
+    width: 44px;
+    height: 44px;
+    background: #10b981;
+    color: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+.shipping-banner-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #064e3b;
+    margin: 0 0 4px 0;
+}
+
+[data-theme="dark"] .shipping-banner-title {
+    color: #6ee7b7;
+}
+
+.shipping-badge-free {
+    background: #059669;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-left: 8px;
+}
+
+.shipping-banner-desc {
+    font-size: 0.88rem;
+    color: #047857;
+    margin: 0;
+}
+
+[data-theme="dark"] .shipping-banner-desc {
+    color: #a7f3d0;
+}
+
+/* Layout 2 Cột Giỏ Hàng & Tóm Tắt */
+.cart-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 32px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .cart-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Thẻ Bảng Sản Phẩm */
+.cart-table-card {
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+[data-theme="dark"] .cart-table-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.cart-table-card-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+[data-theme="dark"] .cart-table-card-header {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+.cart-table-card-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+[data-theme="dark"] .cart-table-card-title {
+    color: #f8fafc;
+}
+
+.table-custom-cart {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-custom-cart thead {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.table-custom-cart th {
+    padding: 16px 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.table-custom-cart td {
+    padding: 22px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+[data-theme="dark"] .table-custom-cart td {
+    border-color: #334155;
+}
+
+/* Thẻ Tóm Tắt Đơn Hàng */
+.summary-card {
+    background: #059669;
+    border-radius: 18px;
+    padding: 24px;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(5, 150, 105, 0.25);
+}
+
+.summary-card-inner {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    color: #0f172a;
+    margin-top: 16px;
+}
+
+[data-theme="dark"] .summary-card-inner {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+.summary-heading-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.summary-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.badge-official-2026 {
+    background: #fbbf24;
+    color: #78350f;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed #e2e8f0;
+}
+
+[data-theme="dark"] .summary-row {
+    border-color: #334155;
+}
+
+.summary-total-row {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+[data-theme="dark"] .summary-total-row {
+    border-color: #334155;
+}
+
+.total-label {
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #0f172a;
+    display: block;
+}
+
+[data-theme="dark"] .total-label {
+    color: #f8fafc;
+}
+
+.total-vat-note {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.total-amount-display {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: #059669;
+}
+
+[data-theme="dark"] .total-amount-display {
+    color: #34d399;
+}
+
+/* Ô nhập mã Voucher */
+.voucher-form-box {
+    margin-top: 18px;
+    display: flex;
+    gap: 8px;
+}
+
+.voucher-input {
+    flex: 1;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    outline: none;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+[data-theme="dark"] .voucher-input {
+    background: #0f172a;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+.voucher-input:focus {
+    border-color: #059669;
+}
+
+.btn-apply-voucher {
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-apply-voucher:hover {
+    background: #047857;
+}
+
+/* Nút Tiến hành đặt hàng */
+.btn-checkout-now {
+    width: 100%;
+    margin-top: 20px;
+    background: #059669;
+    color: #ffffff;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+}
+
+.btn-checkout-now:hover {
+    background: #047857;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4);
+}
+
+/* Toast Container */
+.toast-container-fixed {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.custom-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 320px;
+    max-width: 440px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast-success { border-left: 5px solid #10b981; }
+.toast-error   { border-left: 5px solid #ef4444; }
+.toast-warning { border-left: 5px solid #f59e0b; }
+.toast-info    { border-left: 5px solid #3b82f6; }
+
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast-badge-icon {
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.toast-success .toast-badge-icon { color: #10b981; }
+.toast-error   .toast-badge-icon { color: #ef4444; }
+.toast-warning .toast-badge-icon { color: #f59e0b; }
+.toast-info    .toast-badge-icon { color: #3b82f6; }
+
+.toast-text {
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.toast-close-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+@keyframes toastSlideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
+
+.toast-fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.35s ease;
+}
+
+/* Modal Xác Nhận Xóa */
+.modal-confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-active {
+    display: flex !important;
+}
+
+.modal-box-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+[data-theme="dark"] .modal-box-card {
+    background: #1e293b;
+    color: #f8fafc;
+}
+
+/* ── 8. DYNAMIC NUMBER ROLLING & TICKER JUMP ANIMATIONS ── */
+@keyframes priceRollJumpUp {
+    0% { transform: translateY(0); color: inherit; }
+    25% { transform: translateY(-7px) scale(1.08); color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.45); }
+    70% { transform: translateY(2px) scale(1.02); color: #059669; }
+    100% { transform: translateY(0) scale(1); color: inherit; }
+}
+
+@keyframes priceRollJumpDown {
+    0% { transform: translateY(0); color: inherit; }
+    25% { transform: translateY(7px) scale(0.95); color: #ef4444; text-shadow: 0 0 10px rgba(239, 68, 68, 0.45); }
+    70% { transform: translateY(-2px) scale(0.98); color: #dc2626; }
+    100% { transform: translateY(0) scale(1); color: inherit; }
+}
+
+.price-roll-up {
+    display: inline-block !important;
+    animation: priceRollJumpUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+.price-roll-down {
+    display: inline-block !important;
+    animation: priceRollJumpDown 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+[data-theme="dark"] .price-roll-up {
+    animation-name: priceRollJumpUpDark !important;
+}
+
+@keyframes priceRollJumpUpDark {
+    0% { transform: translateY(0); color: inherit; }
+    25% { transform: translateY(-7px) scale(1.08); color: #34d399; text-shadow: 0 0 14px rgba(52, 211, 153, 0.6); }
+    70% { transform: translateY(2px) scale(1.02); color: #10b981; }
+    100% { transform: translateY(0) scale(1); color: inherit; }
+}

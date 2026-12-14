@@ -1,0 +1,15 @@
+# Maven build outputs
+target/
+
+# Node.js dependencies
+node_modules/
+
+# IDE & OS temporary files
+.nb-gradle/
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

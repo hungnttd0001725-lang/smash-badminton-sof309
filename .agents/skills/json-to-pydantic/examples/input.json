@@ -1,0 +1,13 @@
+{
+  "product_id": 101,
+  "product_name": "Yonex Astrox 100ZZ Kurenai",
+  "price": 4200000,
+  "is_in_stock": true,
+  "specs": {
+    "weight": "3U (85-89g)",
+    "balance": "Nang dau (Head Heavy)",
+    "max_tension_lbs": 28
+  },
+  "tags": ["yonex", "astrox", "smash", "pro"]
+}
+

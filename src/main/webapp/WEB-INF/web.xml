@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>BadmintonShop</display-name>
+
+    <!-- ================================================================
+         NOTE: UTF-8 encoding duoc xu ly boi EncodingFilter.java
+         (com.javaweb.filter.EncodingFilter) voi @WebFilter annotation.
+         Filter do tu dong dang ky, khong can khai bao o day.
+         ================================================================ -->
+
+    <!-- Session Configuration -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+    </session-config>
+
+    <!-- Welcome file -->
+    <welcome-file-list>
+        <welcome-file>home</welcome-file>
+    </welcome-file-list>
+
+    <!-- Admin Dashboard Controller Mapping -->
+    <servlet>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <servlet-class>com.javaweb.servlet.AdminDashboardServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminDashboardServlet</servlet-name>
+        <url-pattern>/admin/dashboard</url-pattern>
+        <url-pattern>/admin/dashboard/*</url-pattern>
+        <url-pattern>/admin/dashboard/V1</url-pattern>
+        <url-pattern>/admin/dashboard/V2</url-pattern>
+        <url-pattern>/admin</url-pattern>
+        <url-pattern>/admin/</url-pattern>
+    </servlet-mapping>
+    <!-- Version Switch Controller Mapping -->
+    <servlet>
+        <servlet-name>VersionSwitchServlet</servlet-name>
+        <servlet-class>com.javaweb.servlet.VersionSwitchServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>VersionSwitchServlet</servlet-name>
+        <url-pattern>/switch-version</url-pattern>
+        <url-pattern>/set-version</url-pattern>
+    </servlet-mapping>
+
+    <!-- Error pages -->
+    <error-page>
+        <error-code>403</error-code>
+        <location>/views/error/403_v1.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/views/error/404_v1.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/views/error/500_v1.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/views/error/500_v1.jsp</location>
+    </error-page>
+
+    <!-- MIME Mappings -->
+    <mime-mapping>
+        <extension>js</extension>
+        <mime-type>application/javascript;charset=UTF-8</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>jsx</extension>
+        <mime-type>application/javascript;charset=UTF-8</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>css</extension>
+        <mime-type>text/css;charset=UTF-8</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>json</extension>
+        <mime-type>application/json</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>svg</extension>
+        <mime-type>image/svg+xml</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>webp</extension>
+        <mime-type>image/webp</mime-type>
+    </mime-mapping>
+
+    <!-- ================================================================
+         JSP Configuration — Toàn bộ JSP compile và phục vụ bằng UTF-8
+         ================================================================ -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+            <trim-directive-whitespaces>true</trim-directive-whitespaces>
+            <default-content-type>text/html; charset=UTF-8</default-content-type>
+        </jsp-property-group>
+    </jsp-config>
+
+</web-app>

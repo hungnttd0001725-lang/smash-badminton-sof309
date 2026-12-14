@@ -1,0 +1,86 @@
+<!-- Product Table -->
+        <div class="table-invoice-wrap">
+            <table class="table-invoice">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">STT</th>
+                        <th style="width: 65px;">Hình Ảnh</th>
+                        <th style="min-width: 220px; text-align: left;">Tên Hàng Hóa, Dịch Vụ</th>
+                        <th style="width: 95px;">Mã SP</th>
+                        <th style="width: 70px;">ĐVT</th>
+                        <th style="width: 80px;">Số Lượng</th>
+                        <th style="width: 135px; text-align: right;" class="text-end">Đơn Giá Gốc</th>
+                        <th style="width: 165px; text-align: right;" class="text-end">Giá Sau Giảm (-15%)</th>
+                        <th style="width: 155px; text-align: right;" class="text-end">Thành Tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <c:choose>
+                        <c:when test="${hoaDon != null and not empty hoaDon.chiTietList}">
+                            <c:forEach var="item" items="${hoaDon.chiTietList}" varStatus="st">
+                                <c:set var="itemDiscountPct" value="15" />
+                                <c:if test="${hoaDon.tienGiam != null && hoaDon.tongTienHang != null && hoaDon.tongTienHang > 0 && hoaDon.tienGiam > 0}">
+                                    <c:set var="itemDiscountPct" value="${Math.round((hoaDon.tienGiam * 100) / hoaDon.tongTienHang)}" />
+                                </c:if>
+                                <c:set var="discountedPrice" value="${item.donGia * (1 - (itemDiscountPct / 100.0))}" />
+                                <tr>
+                                    <td class="text-center text-muted fw-semibold">${st.index + 1}</td>
+                                    <td class="text-center">
+                                        <img src="${pageContext.request.contextPath}/${item.hinhAnh}" alt="${fn:escapeXml(item.tenSanPhamSnapshot)}" width="44" height="44" class="rounded-3 border shadow-xs" style="width: 44px; height: 44px; object-fit: contain; background: #ffffff;" onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/assets/img/product-1.png';">
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">${fn:escapeXml(item.tenSanPhamSnapshot)}</div>
+                                    </td>
+                                    <td class="text-center font-mono">
+                                        <span class="badge bg-light text-primary border px-2 py-1 rounded-2">${fn:escapeXml(item.maSanPhamSnapshot)}</span>
+                                    </td>
+                                    <td class="text-center text-muted">Cái</td>
+                                    <td class="text-center fw-bold text-dark">${item.soLuong}</td>
+                                    <td class="text-end text-muted fw-semibold font-mono text-decoration-line-through" style="white-space: nowrap;">
+                                        <fmt:formatNumber value="${item.donGia}" type="number" groupingUsed="true" /> đồng
+                                    </td>
+                                    <td class="text-end font-mono" style="white-space: nowrap;">
+                                        <span class="fw-bold text-success"><fmt:formatNumber value="${discountedPrice}" type="number" groupingUsed="true" /> đồng</span>
+                                        <small class="d-block text-muted" style="font-size: 0.72rem;">(-${itemDiscountPct}%)</small>
+                                    </td>
+                                    <td class="text-end fw-bold font-mono" style="white-space: nowrap; color: #dc2626; font-size: 0.98rem;">
+                                        <fmt:formatNumber value="${item.thanhTien}" type="number" groupingUsed="true" /> đồng
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </c:when>
+                        <c:otherwise>
+                            <c:forEach var="item" items="${items}" varStatus="st">
+                                <c:set var="discountedPrice" value="${item.giaBan * 0.85}" />
+                                <tr>
+                                    <td class="text-center text-muted fw-semibold">${st.index + 1}</td>
+                                    <td class="text-center">
+                                        <img src="${pageContext.request.contextPath}/assets/img/product-1.png" alt="${fn:escapeXml(item.tenSanPham)}" width="44" height="44" class="rounded-3 border shadow-xs" style="width: 44px; height: 44px; object-fit: contain; background: #ffffff;">
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">${fn:escapeXml(item.tenSanPham)}</div>
+                                    </td>
+                                    <td class="text-center font-mono">
+                                        <span class="badge bg-light text-primary border px-2 py-1 rounded-2">SP${String.format("%03d", item.maSanPham)}</span>
+                                    </td>
+                                    <td class="text-center text-muted">Cái</td>
+                                    <td class="text-center fw-bold text-dark">${item.soLuong}</td>
+                                    <td class="text-end text-muted fw-semibold font-mono text-decoration-line-through" style="white-space: nowrap;">
+                                        <fmt:formatNumber value="${item.giaBan}" type="number" groupingUsed="true" /> đồng
+                                    </td>
+                                    <td class="text-end font-mono" style="white-space: nowrap;">
+                                        <span class="fw-bold text-success"><fmt:formatNumber value="${discountedPrice}" type="number" groupingUsed="true" /> đồng</span>
+                                        <small class="d-block text-muted" style="font-size: 0.72rem;">(-15%)</small>
+                                    </td>
+                                    <td class="text-end fw-bold font-mono" style="white-space: nowrap; color: #dc2626; font-size: 0.98rem;">
+                                        <fmt:formatNumber value="${item.giaBan * item.soLuong}" type="number" groupingUsed="true" /> đồng
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </c:otherwise>
+                    </c:choose>
+                </tbody>
+            </table>
+        </div>
+
+        

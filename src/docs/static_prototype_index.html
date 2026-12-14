@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMASH PRO ARENA - Hệ Thống Đặt Sân & Dụng Cụ Cầu Lông Đẳng Cấp Quốc Tế</title>
+    <!-- Phông chữ Plus Jakarta Sans độ tương phản cao, siêu nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#070B14',
+                            surface: '#0F172A',
+                            surfaceLight: '#1E293B',
+                            primary: '#00F59B',
+                            cyan: '#00E5FF',
+                            amber: '#FBBF24',
+                            danger: '#F43F5E'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 25px -4px rgba(0, 245, 155, 0.45)',
+                        'cyan-glow': '0 0 25px -4px rgba(0, 229, 255, 0.4)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.6)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070B14;
+            color: #FFFFFF;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bg-mesh-glow {
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 245, 155, 0.12) 0px, transparent 40%),
+                radial-gradient(circle at 85% 10%, rgba(0, 229, 255, 0.10) 0px, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(15, 23, 42, 0.95) 0px, transparent 60%);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .slot-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-mesh-glow min-h-screen flex flex-col font-sans selection:bg-brand-primary selection:text-black">
+
+    <!-- HEADER / NAVIGATION TRẮNG SÁNG RÕ NÉT -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-700/80 shadow-glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-cyan flex items-center justify-center shadow-neon">
+                    <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-wider text-white uppercase flex items-center gap-1.5">
+                        SMASH <span class="text-brand-primary">PRO</span>
+                    </span>
+                    <span class="block text-[11px] tracking-widest text-slate-300 font-bold uppercase">Badminton Arena & Club</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-white">
+                <a href="#booking-section" class="hover:text-brand-primary transition-colors">Đặt Sân Online</a>
+                <a href="#pricing-section" class="hover:text-brand-primary transition-colors">Bảng Giá</a>
+                <a href="#services-section" class="hover:text-brand-primary transition-colors">Dịch Vụ & Tiện Ích</a>
+                <a href="#contact-section" class="hover:text-brand-primary transition-colors">Liên Hệ</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950 border border-brand-primary/60">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-primary animate-pulse"></span>
+                    <span class="text-xs font-extrabold text-brand-primary">05:00 - 23:00</span>
+                </div>
+                <a href="#booking-section" class="px-5 py-2.5 rounded-xl font-black text-sm bg-brand-primary text-black hover:bg-emerald-400 shadow-neon transition-transform active:scale-95">
+                    ĐẶT SÂN NGAY
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-brand-primary/60 text-brand-primary text-xs font-black tracking-wider uppercase mb-6">
+            ★ THẢM BWF CHUẨN THI ĐẤU QUỐC TẾ - ĐÈN LED CHỐNG CHÓI 600 LUX ★
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto">
+            HỆ THỐNG ĐẶT SÂN CẦU LÔNG <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-cyan to-white">
+                HIỆN ĐẠI & ĐẲNG CẤP BẬC NHẤT
+            </span>
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg font-medium max-w-2xl mx-auto mt-4 leading-relaxed">
+            Chống lật cổ chân với mặt thảm đàn hồi đa lớp. Đặt lịch giữ chỗ tức thì trong 30 giây, minh bạch từng khung giờ.
+        </p>
+
+        <!-- STATS BAR CHỮ SIÊU RÕ -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 max-w-5xl mx-auto">
+            <div class="glass-card p-5 rounded-2xl border border-slate-700">
+                <p class="text-3xl sm:text-4xl font-black text-brand-primary">100%</p>
+                <p class="text-xs font-bold text-white mt-1 uppercase tracking-wider">Thảm Yonex Đạt Chuẩn</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl border border-slate-700">
+                <p class="text-3xl sm:text-4xl font-black text-brand-cyan">600 LUX</p>
+                <p class="text-xs font-bold text-white mt-1 uppercase tracking-wider">Đèn LED Chống Chói</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl border border-slate-700">
+                <p class="text-3xl sm:text-4xl font-black text-brand-amber">15 PHÚT</p>
+                <p class="text-xs font-bold text-white mt-1 uppercase tracking-wider">Căng Vợt Điện Tử Lấy Liền</p>
+            </div>
+            <div class="glass-card p-5 rounded-2xl border border-slate-700">
+                <p class="text-3xl sm:text-4xl font-black text-white">4.9 ★</p>
+                <p class="text-xs font-bold text-slate-200 mt-1 uppercase tracking-wider">+15.000 Lông Thủ Tin Chọn</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- KHU VỰC ĐẶT SÂN TƯƠNG TÁC THỜI GIAN THỰC -->
+    <section id="booking-section" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-20">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-600 shadow-glass">
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between pb-6 border-b border-slate-700 gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide flex items-center gap-3">
+                        <span class="w-3.5 h-8 bg-brand-primary rounded-full inline-block"></span>
+                        CHỌN SÂN & KHUNG GIỜ THI ĐẤU
+                    </h2>
+                    <p class="text-slate-300 text-sm mt-1 font-medium">Nhấp vào ô giờ để chọn. Hệ thống tự động tính tổng tiền minh bạch.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label for="booking-date" class="text-sm font-bold text-white">Ngày Chơi:</label>
+                    <input type="date" id="booking-date" class="px-4 py-2.5 rounded-xl bg-slate-900 border-2 border-slate-600 text-white font-bold text-sm focus:border-brand-primary focus:outline-none">
+                </div>
+            </div>
+
+            <!-- CHÚ THÍCH TRẠNG THÁI -->
+            <div class="flex flex-wrap items-center gap-6 py-5 text-xs font-bold uppercase tracking-wider text-white">
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded-md bg-slate-800 border-2 border-slate-500"></div>
+                    <span class="text-slate-200">Còn Trống</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded-md bg-brand-primary border-2 border-brand-primary shadow-neon"></div>
+                    <span class="text-brand-primary font-black">Đang Chọn</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-4 h-4 rounded-md bg-rose-950 border-2 border-brand-danger"></div>
+                    <span class="text-rose-300">Đã Có Khách</span>
+                </div>
+                <div class="flex items-center gap-1.5 ml-auto text-brand-amber font-black">
+                    ⚡ GIỜ VÀNG (17:00 - 22:00): +20.000đ/H
+                </div>
+            </div>
+
+            <!-- DANH SÁCH SÂN VÀ CÁC NÚT GIỜ -->
+            <div id="courts-container" class="space-y-6">
+                <!-- Được nạp tự động qua BookingEngine -->
+            </div>
+
+            <!-- THANH TỔNG KẾT & TIẾP TỤC ĐẶT -->
+            <div class="mt-8 pt-6 border-t border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-6 bg-slate-900/90 p-6 rounded-2xl border border-slate-700">
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Thông Tin Đặt Chỗ</p>
+                    <p id="selection-summary" class="text-base font-bold text-white mt-0.5">Chưa chọn khung giờ nào</p>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="text-right">
+                        <span class="text-xs font-bold text-slate-400 uppercase block">Tổng Chi Phí:</span>
+                        <span id="total-amount" class="text-3xl font-black text-brand-primary">0 VNĐ</span>
+                    </div>
+                    <button id="btn-open-modal" disabled class="px-8 py-4 rounded-xl font-black text-base bg-slate-800 text-slate-500 cursor-not-allowed shadow-none transition-all uppercase tracking-wider">
+                        TIẾP TỤC ĐẶT SÂN
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BẢNG GIÁ NIÊM YẾT RÕ RÀNG -->
+    <section id="pricing-section" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-20">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-black text-white">BẢNG GIÁ NIÊM YẾT MINH BẠCH</h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 font-medium">Không phụ phí ẩn - Miễn phí nước uống và phòng tắm nóng lạnh</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Khung sáng -->
+            <div class="glass-card rounded-2xl p-7 border border-slate-700 flex flex-col justify-between">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-200 text-xs font-black uppercase border border-slate-600">Khung Sáng (05:00 - 14:00)</span>
+                    <p class="text-3xl font-black text-brand-primary mt-4">80.000 <span class="text-sm font-bold text-slate-300">VNĐ/Giờ</span></p>
+                    <p class="text-slate-300 text-sm mt-2">Phù hợp rèn luyện sức khỏe, câu lạc bộ sinh viên & người cao tuổi.</p>
+                    <div class="mt-6 space-y-2.5 text-sm font-semibold text-white">
+                        <p class="flex items-center gap-2">✓ Sân thảm cao cấp 100%</p>
+                        <p class="flex items-center gap-2">✓ Miễn phí gửi xe & tủ đồ khóa từ</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khung chiều -->
+            <div class="glass-card rounded-2xl p-7 border border-slate-700 flex flex-col justify-between">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-cyan-950 text-brand-cyan text-xs font-black uppercase border border-brand-cyan/40">Khung Chiều (14:00 - 17:00)</span>
+                    <p class="text-3xl font-black text-brand-cyan mt-4">100.000 <span class="text-sm font-bold text-slate-300">VNĐ/Giờ</span></p>
+                    <p class="text-slate-300 text-sm mt-2">Thời điểm tập luyện thoải mái, thoáng mát nhất trong ngày.</p>
+                    <div class="mt-6 space-y-2.5 text-sm font-semibold text-white">
+                        <p class="flex items-center gap-2">✓ Sân thảm cao cấp 100%</p>
+                        <p class="flex items-center gap-2">✓ Giảm 10% khi căng vợt lấy liền</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Giờ vàng -->
+            <div class="glass-card rounded-2xl p-7 border-2 border-brand-primary shadow-neon relative flex flex-col justify-between">
+                <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-brand-primary text-black font-black text-xs uppercase">Cao Điểm</span>
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-950 text-brand-primary text-xs font-black uppercase border border-brand-primary/50">Giờ Vàng (17:00 - 23:00)</span>
+                    <p class="text-3xl font-black text-white mt-4">120.000 <span class="text-sm font-bold text-slate-300">VNĐ/Giờ</span></p>
+                    <p class="text-slate-200 text-sm mt-2">Không khí thi đấu sôi động, hệ thống chiếu sáng LED 600 Lux tối đa.</p>
+                    <div class="mt-6 space-y-2.5 text-sm font-bold text-white">
+                        <p class="flex items-center gap-2">✓ Hệ thống thông gió làm mát 100% công suất</p>
+                        <p class="flex items-center gap-2">✓ Có trọng tài & tổ chức giao lưu ghép cặp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DỊCH VỤ & TIỆN ÍCH TIÊU CHUẨN -->
+    <section id="services-section" class="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full mb-20">
+        <h2 class="text-3xl sm:text-4xl font-black text-white text-center mb-12">TIỆN ÍCH DÀNH RIÊNG CHO LÔNG THỦ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-6 rounded-2xl border border-slate-700">
+                <div class="w-12 h-12 rounded-xl bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary text-xl font-bold mb-4">
+                    ⚡
+                </div>
+                <h3 class="text-lg font-black text-white">Căng Vợt Điện Tử</h3>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Máy Victor & Yonex chính hãng, chuẩn xác 0.5 lbs, lấy ngay trong 15 phút.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-slate-700">
+                <div class="w-12 h-12 rounded-xl bg-brand-cyan/20 border border-brand-cyan flex items-center justify-center text-brand-cyan text-xl font-bold mb-4">
+                    🏸
+                </div>
+                <h3 class="text-lg font-black text-white">Pro-Shop Chính Hãng</h3>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Vợt Yonex, Victor, Lining, quấn cán, cước và cầu lông thi đấu chính hãng 100%.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-slate-700">
+                <div class="w-12 h-12 rounded-xl bg-brand-primary/20 border border-brand-primary flex items-center justify-center text-brand-primary text-xl font-bold mb-4">
+                    🚿
+                </div>
+                <h3 class="text-lg font-black text-white">Tắm Nóng Lạnh & Locker</h3>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Phòng tắm sạch sẽ, máy sấy tóc và tủ đồ thông minh bảo mật tối đa.</p>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-slate-700">
+                <div class="w-12 h-12 rounded-xl bg-brand-amber/20 border border-brand-amber flex items-center justify-center text-brand-amber text-xl font-bold mb-4">
+                    🥤
+                </div>
+                <h3 class="text-lg font-black text-white">Nutrition & Lounge Bar</h3>
+                <p class="text-slate-300 text-sm mt-2 font-medium">Nước điện giải bù khoáng, thức uống dinh dưỡng và khu vực nghỉ ngơi máy lạnh.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER ĐẦY ĐỦ THÔNG TIN -->
+    <footer id="contact-section" class="glass-card border-t border-slate-700 py-12 px-4 sm:px-6 lg:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <span class="text-xl font-black text-white uppercase flex items-center gap-2">
+                    SMASH <span class="text-brand-primary">PRO ARENA</span>
+                </span>
+                <p class="text-slate-300 text-sm mt-3 leading-relaxed font-medium">
+                    Tổ hợp thể thao cầu lông chuyên nghiệp. Nơi hội tụ các lông thủ đam mê với sân đấu đạt chuẩn BWF và dịch vụ tận tâm.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-black text-base mb-3 uppercase tracking-wider">Thông Tin Liên Hệ</h4>
+                <ul class="space-y-2 text-sm text-slate-200 font-semibold">
+                    <li>📍 Địa chỉ: Số 128 Đường Thể Thao, Quận Tân Phú, TP. HCM</li>
+                    <li>📞 Hotline: <span class="text-brand-primary font-black">0909.888.999</span></li>
+                    <li>✉ Email: support@smashproarena.vn</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-black text-base mb-3 uppercase tracking-wider">Khung Giờ Hoạt Động</h4>
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 text-sm space-y-1 font-semibold text-white">
+                    <p class="flex justify-between"><span>Thứ 2 - Thứ 6:</span> <span class="text-brand-primary font-bold">05:00 - 23:00</span></p>
+                    <p class="flex justify-between"><span>Thứ 7 - CN:</span> <span class="text-brand-cyan font-bold">05:00 - 24:00</span></p>
+                    <p class="text-xs text-brand-amber mt-2">* Hoạt động không nghỉ tất cả các ngày Lễ, Tết.</p>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-400 font-medium">
+            © 2026 SMASH PRO ARENA. All Rights Reserved. Clean Architecture Standard.
+        </div>
+    </footer>
+
+    <!-- MODAL XÁC NHẬN GIỮ SÂN -->
+    <div id="booking-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-slate-500 shadow-2xl relative">
+            <button id="btn-close-modal" class="absolute top-5 right-5 text-slate-400 hover:text-white text-2xl font-black">✕</button>
+            <h3 class="text-2xl font-black text-white">XÁC NHẬN ĐẶT SÂN</h3>
+            <p class="text-slate-300 text-sm mt-1 mb-6 font-medium">Nhập thông tin liên hệ để nhận mã xác nhận giữ chỗ qua tin nhắn.</p>
+
+            <form id="booking-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-white uppercase mb-1">Họ Và Tên Người Đặt</label>
+                    <input type="text" id="cust-name" required placeholder="Nguyễn Văn A" class="w-full px-4 py-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-white font-bold focus:border-brand-primary focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-white uppercase mb-1">Số Điện Thoại</label>
+                    <input type="tel" id="cust-phone" required placeholder="0901234567" pattern="[0-9]{10,11}" class="w-full px-4 py-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-white font-bold focus:border-brand-primary focus:outline-none">
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-300">
+                        <span>Số lượng slot:</span>
+                        <span id="modal-slots-count" class="font-bold text-white">0</span>
+                    </div>
+                    <div class="flex justify-between text-slate-300">
+                        <span>Tổng thanh toán:</span>
+                        <span id="modal-total-price" class="font-black text-brand-primary text-xl">0 VNĐ</span>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-4 rounded-xl font-black text-base bg-brand-primary text-black shadow-neon hover:bg-emerald-400 transition-all uppercase tracking-wider">
+                    XÁC NHẬN GIỮ CHỖ NGAY
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPT NGHIỆP VỤ TƯƠNG TÁC -->
+    <script type="module">
+        import { BookingEngine } from './src/booking-engine.js';
+
+        const engine = new BookingEngine();
+        const dateInput = document.getElementById('booking-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+
+        const courtsContainer = document.getElementById('courts-container');
+        const summaryEl = document.getElementById('selection-summary');
+        const totalAmountEl = document.getElementById('total-amount');
+        const openModalBtn = document.getElementById('btn-open-modal');
+        const modal = document.getElementById('booking-modal');
+        const closeModalBtn = document.getElementById('btn-close-modal');
+        const form = document.getElementById('booking-form');
+        const modalSlotsCount = document.getElementById('modal-slots-count');
+        const modalTotalPrice = document.getElementById('modal-total-price');
+
+        function render() {
+            courtsContainer.innerHTML = '';
+            const courts = engine.getCourts();
+            const timeSlots = engine.getTimeSlots();
+
+            courts.forEach(court => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-5 rounded-2xl border border-slate-700';
+
+                let buttons = '';
+                timeSlots.forEach(slot => {
+                    const isBooked = engine.isSlotBooked(court.id, slot.time);
+                    const isSelected = engine.isSlotSelected(court.id, slot.time);
+
+                    let cls = 'slot-btn px-3 py-2 rounded-xl text-xs font-black ';
+                    if (isBooked) {
+                        cls += 'bg-rose-950/70 text-rose-300 border-2 border-rose-800 cursor-not-allowed opacity-75';
+                    } else if (isSelected) {
+                        cls += 'bg-brand-primary text-black border-2 border-brand-primary shadow-neon scale-105';
+                    } else {
+                        cls += 'bg-slate-800 text-white border-2 border-slate-700 hover:border-brand-primary hover:text-brand-primary';
+                    }
+
+                    buttons += `
+                        <button type="button" data-court="${court.id}" data-time="${slot.time}" ${isBooked ? 'disabled' : ''} class="${cls}">
+                            ${slot.time}
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-black uppercase ${court.type === 'VIP' ? 'bg-amber-400/20 text-brand-amber border border-brand-amber/40' : 'bg-brand-primary/20 text-brand-primary border border-brand-primary/40'}">
+                                ${court.type}
+                            </span>
+                            <h3 class="text-lg font-black text-white">${court.name}</h3>
+                            <span class="text-xs text-slate-300 font-medium">(${court.description})</span>
+                        </div>
+                        <span class="text-xs font-bold text-white bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-700 self-start sm:self-auto">
+                            ${court.basePrice.toLocaleString('vi-VN')} đ/h
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5">
+                        ${buttons}
+                    </div>
+                `;
+                courtsContainer.appendChild(card);
+            });
+
+            document.querySelectorAll('.slot-btn:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cId = btn.getAttribute('data-court');
+                    const t = btn.getAttribute('data-time');
+                    engine.toggleSlot(cId, t);
+                    syncState();
+                });
+            });
+        }
+
+        function syncState() {
+            render();
+            const selected = engine.getSelectedSlots();
+            const total = engine.calculateTotal();
+
+            if (selected.length === 0) {
+                summaryEl.textContent = 'Chưa chọn khung giờ nào';
+                totalAmountEl.textContent = '0 VNĐ';
+                openModalBtn.disabled = true;
+                openModalBtn.className = 'px-8 py-4 rounded-xl font-black text-base bg-slate-800 text-slate-500 cursor-not-allowed shadow-none uppercase tracking-wider';
+            } else {
+                summaryEl.innerHTML = `Đang chọn: <span class="text-brand-primary font-black">${selected.length}</span> khung giờ thi đấu`;
+                totalAmountEl.textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+                openModalBtn.disabled = false;
+                openModalBtn.className = 'px-8 py-4 rounded-xl font-black text-base bg-brand-primary text-black shadow-neon hover:bg-emerald-400 transition-all uppercase tracking-wider cursor-pointer transform hover:-translate-y-0.5';
+            }
+        }
+
+        openModalBtn.addEventListener('click', () => {
+            const selected = engine.getSelectedSlots();
+            modalSlotsCount.textContent = `${selected.length} khung giờ`;
+            modalTotalPrice.textContent = engine.calculateTotal().toLocaleString('vi-VN') + ' VNĐ';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const receipt = engine.confirmBooking({
+                customerName: document.getElementById('cust-name').value,
+                phone: document.getElementById('cust-phone').value,
+                bookingDate: dateInput.value
+            });
+
+            alert(`🎉 ĐẶT SÂN THÀNH CÔNG!\n\nKhách hàng: ${receipt.customerName}\nNgày chơi: ${receipt.bookingDate}\nMã đặt chỗ: ${receipt.bookingId}\nTổng tiền: ${receipt.totalAmount.toLocaleString('vi-VN')} VNĐ\n\nSMS xác nhận đã được gửi đến số ${receipt.phone}. Cảm ơn bạn!`);
+            
+            form.reset();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncState();
+        });
+
+        dateInput.addEventListener('change', () => {
+            engine.clearSelection();
+            syncState();
+        });
+
+        // Khởi động
+        syncState();
+    </script>
+</body>
+</html>
+

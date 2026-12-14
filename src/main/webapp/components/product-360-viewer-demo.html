@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° Interactive Product Viewer & Luxury Product Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --bg-page: #0b1120;
+            --surface-card: #151f32;
+            --surface-hover: #1c2942;
+            --accent-emerald: #10b981;
+            --accent-emerald-glow: rgba(16, 185, 129, 0.35);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(16, 185, 129, 0.5);
+            --text-heading: #ffffff;
+            --text-body: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-heading);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.08) 0px, transparent 50%);
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+        }
+
+        .showcase-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .showcase-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .showcase-desc {
+            color: var(--text-body);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           1. MODERN FIGMA E-COMMERCE PRODUCT CARD DESIGN SYSTEM
+           ========================================================================== */
+        .product-card-container {
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+        }
+
+        .luxury-product-card {
+            background: var(--surface-card);
+            border-radius: 24px;
+            border: 1px solid var(--border-subtle);
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px -15px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .luxury-product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-highlight);
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.9),
+                0 0 35px -5px var(--accent-emerald-glow);
+        }
+
+        /* Top Bar Badges */
+        .card-top-bar {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .badge-edition {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-wishlist {
+            pointer-events: auto;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .btn-wishlist:hover {
+            color: #ef4444;
+            transform: scale(1.1);
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        /* ==========================================================================
+           2. 360-DEGREE PRODUCT VIEWER STYLES (PURE WHITE BACKGROUND FOR PRODUCT)
+           ========================================================================== */
+        .p360-container {
+            width: 100%;
+            position: relative;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .p360-stage {
+            width: 100%;
+            height: 320px;
+            /* YÊU CẦU 3: NỀN TRẮNG SẠCH SẼ ĐỂ THẤY RÕ TỪNG CHI TIẾT SẢN PHẨM GỐC */
+            background: #ffffff !important;
+            border-bottom: 2px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: grab;
+            touch-action: pan-y;
+        }
+
+        .p360-stage:active {
+            cursor: grabbing;
+        }
+
+        .p360-display-img {
+            max-width: 86%;
+            max-height: 86%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.18));
+            transition: transform 0.2s ease;
+        }
+
+        .luxury-product-card:hover .p360-display-img {
+            transform: scale(1.05);
+        }
+
+        .p360-badge {
+            position: absolute;
+            bottom: 14px;
+            left: 14px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .p360-hint-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .p360-hint-pip {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 25px;
+            background: var(--accent-emerald);
+            box-shadow: 0 0 8px var(--accent-emerald);
+            transition: left 0.05s linear;
+        }
+
+        .p360-loader {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 5;
+            transition: opacity 0.3s ease;
+        }
+
+        .p360-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #e2e8f0;
+            border-top-color: var(--accent-emerald);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .p360-loading-text {
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Product Card Info Body */
+        .card-info-body {
+            padding: 1.5rem;
+            background: var(--surface-card);
+        }
+
+        .product-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+        }
+
+        .brand-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .rating-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #fbbf24;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.35;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-specs-pills {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .spec-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .price-cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .price-stack {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .original-price {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-decoration: line-through;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .sale-price {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #10b981;
+            font-family: 'JetBrains Mono', monospace;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-add-cart {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+        }
+
+        .instructions-panel {
+            margin-top: 3rem;
+            max-width: 650px;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .instructions-panel h4 {
+            font-size: 1rem;
+            color: #34d399;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instructions-panel code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #f1f5f9;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="showcase-header">
+        <div class="showcase-badge"><i class="bi bi-stars"></i> Next-Gen 360° E-Commerce UI</div>
+        <h1 class="showcase-title">Interactive 360° Product Viewer</h1>
+        <p class="showcase-desc">Di chuột qua khung ảnh (mousemove) hoặc vuốt cảm ứng (touchmove trên mobile) để xoay sản phẩm 360 độ siêu mượt mà trên nền trắng tinh tế.</p>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- BẮT ĐẦU: ĐÂY LÀ VỊ TRÍ BẠN NHÚNG COMPONENT PRODUCT CARD CỦA BẠN VÀO DỰ ÁN -->
+    <!-- ========================================================================= -->
+    <div class="product-card-container">
+        <div class="luxury-product-card">
+            <!-- Top Controls -->
+            <div class="card-top-bar">
+                <span class="badge-edition">PRO 2026</span>
+                <button class="btn-wishlist" title="Thêm vào yêu thích" aria-label="Wishlist">
+                    <i class="bi bi-heart"></i>
+                </button>
+            </div>
+
+            <!-- ===================================================================== -->
+            <!-- NHÚNG KHUNG 360-DEGREE VIEWER VÀO ĐÂY (THAY THẾ CHO PRODUCT-IMG-WRAPPER) -->
+            <!-- ===================================================================== -->
+            <div id="badmintonRacket360" class="p360-container"></div>
+            <!-- ===================================================================== -->
+
+            <!-- Product Card Details Body -->
+            <div class="card-info-body">
+                <div class="product-meta-row">
+                    <span class="brand-badge">APACS OFFICIAL</span>
+                    <div class="rating-badge">
+                        <i class="bi bi-star-fill"></i>
+                        <span>4.9 (1.2k)</span>
+                    </div>
+                </div>
+
+                <h3 class="product-name">Apacs Z Ziggler 2026 Edition</h3>
+
+                <div class="product-specs-pills">
+                    <span class="spec-pill"><i class="bi bi-lightning-fill text-warning me-1"></i>Công Thủ Toàn Diện</span>
+                    <span class="spec-pill"><i class="bi bi-speedometer2 text-info me-1"></i>4U (84g)</span>
+                    <span class="spec-pill"><i class="bi bi-hammer text-danger me-1"></i>Thân Cứng</span>
+                </div>
+
+                <div class="price-cta-row">
+                    <div class="price-stack">
+                        <span class="original-price">2.100.000 đồng</span>
+                        <span class="sale-price">1.650.000 đồng</span>
+                    </div>
+                    <button type="button" class="btn-add-cart" onclick="alert('Đã thêm Apacs Z Ziggler vào giỏ hàng thành công!')">
+                        <i class="bi bi-bag-plus-fill"></i>
+                        <span>Thêm Giỏ Hàng</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ========================================================================= -->
+    <!-- KẾT THÚC: VỊ TRÍ PRODUCT CARD                                              -->
+    <!-- ========================================================================= -->
+
+    <!-- Hướng Dẫn Kỹ Thuật Tích Hợp -->
+    <div class="instructions-panel">
+        <h4><i class="bi bi-code-slash"></i> Hướng Dẫn Tích Hợp Vào Trang JSP / HTML Khác:</h4>
+        <p class="showcase-desc" style="font-size: 0.85rem; margin-bottom: 0.75rem;">
+            1. Nhúng file script: <code>&lt;script src="javascript/product-360-viewer.js"&gt;&lt;/script&gt;</code><br>
+            2. Đặt container HTML: <code>&lt;div id="badmintonRacket360"&gt;&lt;/div&gt;</code> tại vị trí bạn muốn hiển thị.<br>
+            3. Khởi tạo bằng JavaScript: <code>new Product360Viewer({ container: '#badmintonRacket360', images: [...] });</code>
+        </p>
+    </div>
+
+    <!-- Script Trình Xem 360 Độ -->
+    <script src="../javascript/product-360-viewer.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Khởi tạo trình xem 360 độ
+            // Lưu ý: Nếu truyền mảng images rỗng hoặc không truyền, module sẽ tự động sinh 36 frame vector 3D mượt mà
+            new Product360Viewer({
+                container: '#badmintonRacket360',
+                sensitivity: 10 // Độ nhạy di chuột (càng nhỏ xoay càng nhạy)
+            });
+        });
+    </script>
+</body>
+</html>

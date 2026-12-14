@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>test.single</actionName>
+        <packagings>
+            <packaging>*</packaging>
+        </packagings>
+        <goals>
+            <goal>test-compile</goal>
+            <goal>surefire:test</goal>
+        </goals>
+        <properties>
+            <test>${packageClassName}</test>
+            <selenium.exclude>none</selenium.exclude>
+            <headless>false</headless>
+        </properties>
+    </action>
+    <action>
+        <actionName>debug.test.single</actionName>
+        <packagings>
+            <packaging>*</packaging>
+        </packagings>
+        <goals>
+            <goal>test-compile</goal>
+            <goal>surefire:test</goal>
+        </goals>
+        <properties>
+            <test>${packageClassName}</test>
+            <selenium.exclude>none</selenium.exclude>
+            <headless>false</headless>
+            <forkMode>once</forkMode>
+            <maven.surefire.debug>-agentlib:jdwp=transport=dt_socket,server=n,address=${jpda.address}</maven.surefire.debug>
+            <jpda.listen>true</jpda.listen>
+        </properties>
+    </action>
+    <action>
+        <actionName>CUSTOM-Run Selenium UI Tests</actionName>
+        <displayName>Chạy Kiểm Thử Tự Động Selenium UI</displayName>
+        <goals>
+            <goal>test-compile</goal>
+            <goal>surefire:test</goal>
+        </goals>
+        <properties>
+            <test>LoginTest,RegisterTest,AdminProductCrudTest</test>
+            <selenium.exclude>none</selenium.exclude>
+            <headless>false</headless>
+        </properties>
+    </action>
+    <action>
+        <actionName>CUSTOM-Run Smoke Tests</actionName>
+        <displayName>Chạy Kiểm Thử Nhanh (Smoke Tests)</displayName>
+        <goals>
+            <goal>test</goal>
+        </goals>
+        <properties>
+            <groups>smoke</groups>
+        </properties>
+    </action>
+</actions>

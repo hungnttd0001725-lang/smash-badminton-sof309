@@ -1,0 +1,1121 @@
+@charset "UTF-8";
+/* Disable all custom cursor / glowing mouse follower effects */
+.custom-cursor-glow, .custom-cursor-dot {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* ============================================================
+   PREMIUM COMPONENTS ? ENTERPRISE DESIGN SYSTEM
+   ============================================================ */
+
+/* ????????????????????????????????????????????????????????????
+   ENHANCED CARDS ? Multiple Variations
+   ???????????????????????????????????????????????????????????? */
+
+.card-premium {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-premium::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(5, 150, 105, 0.12), transparent);
+    pointer-events: none;
+}
+
+.card-premium:hover {
+    transform: translateY(-4px);
+    border-color: rgba(5, 150, 105, 0.3);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+    box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+}
+
+.card-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border: none;
+    color: white;
+}
+
+.card-gradient:hover {
+    box-shadow: 0 12px 24px -4px rgba(5, 150, 105, 0.3);
+    transform: translateY(-4px);
+}
+
+.card-dark {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border-color: #334155;
+    color: white;
+}
+
+.card-dark:hover {
+    background: linear-gradient(135deg, #334155, #1e293b);
+    transform: translateY(-4px);
+}
+
+.card-minimal {
+    background: transparent;
+    border: 1px solid var(--border);
+    box-shadow: none;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.card-minimal:hover {
+    background: var(--surface-2);
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+/* ????????????????????????????????????????????????????????????
+   PRODUCT CARD ? Premium Luxury Sports Retail
+   ???????????????????????????????????????????????????????????? */
+
+.product-card {
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+    border-color: rgba(5, 150, 105, 0.4);
+}
+
+.product-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 250px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+}
+
+.product-image-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain !important;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover .product-image-wrapper img {
+    transform: scale(1.04);
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.product-rating {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.4;
+    min-height: 2.8em;
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.product-price-old {
+    font-size: 0.85rem;
+    color: var(--text-3);
+    text-decoration: line-through;
+    margin-right: 8px;
+    opacity: 0.7;
+}
+
+.product-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-add-cart {
+    flex: 1;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-add-cart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+}
+
+.btn-wishlist {
+    width: 40px;
+    height: 40px;
+    background: var(--gray-100);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    color: var(--text-2);
+}
+
+.btn-wishlist:hover {
+    background: #fde68a;
+    color: var(--accent);
+}
+
+.btn-wishlist.active {
+    background: var(--danger);
+    color: white;
+}
+
+/* ????????????????????????????????????????????????????????????
+   INPUT FIELDS ? Modern Forms
+   ???????????????????????????????????????????????????????????? */
+
+.form-control {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    min-height: 46px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    background: var(--surface);
+    color: var(--text);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--text-3);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.form-select {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    min-height: 46px;
+    font-size: 0.95rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23059669' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+}
+
+.form-select:focus {
+    border-color: var(--brand-primary, #059669);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
+}
+
+.form-check-input {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.3s;
+    accent-color: var(--primary);
+}
+
+.form-check-input:checked {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: block;
+    letter-spacing: 0.3px;
+}
+
+/* ????????????????????????????????????????????????????????????
+   BUTTONS ? Enhanced Styles
+   ???????????????????????????????????????????????????????????? */
+
+.btn-modern {
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.5s ease;
+}
+
+.btn-modern:hover::before {
+    left: 100%;
+}
+
+.btn-modern-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
+}
+
+.btn-modern-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(5, 150, 105, 0.45);
+}
+
+.btn-modern-secondary {
+    background: var(--gray-800);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-modern-secondary:hover {
+    transform: translateY(-4px);
+    background: var(--gray-700);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.btn-modern-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-modern-outline:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* ????????????????????????????????????????????????????????????
+   BADGES & LABELS
+   ???????????????????????????????????????????????????????????? */
+
+.badge-premium {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: inline-block;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color: white;
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.badge-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+/* ????????????????????????????????????????????????????????????
+   MODALS & DIALOGS
+   ???????????????????????????????????????????????????????????? */
+
+.modal {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-dialog {
+    margin-top: 40px;
+    box-shadow: 0 15px 35px rgba(5, 150, 105, 0.45);
+}
+
+.btn-modern-secondary {
+    background: var(--gray-800);
+    color: white;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-modern-secondary:hover {
+    transform: translateY(-4px);
+    background: var(--gray-700);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.btn-modern-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-modern-outline:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* ????????????????????????????????????????????????????????????
+   BADGES & LABELS
+   ???????????????????????????????????????????????????????????? */
+
+.badge-premium {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: inline-block;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.badge-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+
+.badge-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, var(--accent), #d97706);
+    color: white;
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.badge-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+/* ????????????????????????????????????????????????????????????
+   MODALS & DIALOGS
+   ???????????????????????????????????????????????????????????? */
+
+.modal {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-dialog {
+    margin-top: 40px;
+}
+
+.modal-content {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 1));
+    border-radius: 16px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px;
+}
+
+.modal-title {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--text);
+    letter-spacing: -0.3px;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+    padding: 16px 24px;
+    background: var(--gray-50);
+}
+
+.btn-close {
+    width: 28px;
+    height: 28px;
+    background: var(--gray-100);
+    border-radius: 6px;
+    transition: all 0.3s;
+    opacity: 0.7;
+}
+
+.btn-close:hover {
+    background: var(--gray-200);
+    opacity: 1;
+}
+
+/* ????????????????????????????????????????????????????????????
+   ALERTS & NOTIFICATIONS
+   ???????????????????????????????????????????????????????????? */
+
+.alert {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 16px 20px;
+    background: var(--surface);
+    animation: slideInDown 0.4s ease-out;
+}
+
+.alert-primary {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+    border-color: rgba(16, 185, 129, 0.3);
+    color: var(--primary);
+}
+
+.alert-success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #059669;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(217, 119, 6, 0.05));
+    border-color: rgba(245, 158, 11, 0.3);
+    color: var(--accent);
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.05));
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #dc2626;
+}
+
+/* ????????????????????????????????????????????????????????????
+   PAGINATION
+   ???????????????????????????????????????????????????????????? */
+
+.pagination {
+    gap: 8px;
+}
+
+.page-link {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 600;
+    transition: all 0.3s;
+    padding: 10px 14px;
+}
+
+.page-link:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.page-link.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: var(--primary);
+    color: white;
+}
+
+/* ????????????????????????????????????????????????????????????
+   SPINNER & LOADERS
+   ???????????????????????????????????????????????????????????? */
+
+.spinner-border {
+    border-width: 3px;
+    border-color: rgba(5, 150, 105, 0.2);
+    border-right-color: var(--primary);
+    animation: spin-slow 1s linear infinite;
+}
+
+.spinner-grow {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ????????????????????????????????????????????????????????????
+   TOOLTIPS
+   ???????????????????????????????????????????????????????????? */
+
+.tooltip-inner {
+    background: var(--gray-900);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ????????????????????????????????????????????????????????????
+   RESPONSIVE ADJUSTMENTS
+   ???????????????????????????????????????????????????????????? */
+
+@media (max-width: 768px) {
+    .card-premium {
+        padding: 16px;
+    }
+
+    .product-info {
+        padding: 16px;
+    }
+
+    .btn-modern {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+
+    .modal-content {
+        border-radius: 12px;
+    }
+
+    .badge-premium {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+}
+
+.luxury-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.luxury-badge-hot {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+.luxury-badge-pro {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+}
+
+.luxury-badge-gold {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+.luxury-badge-success {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+
+
+/* ============================================================
+   ENTERPRISE COMPONENTS UPGRADE - v3.0
+   Glass Surface, VIP Buttons, Luxury Badges, Toast System
+   ============================================================ */
+
+/* ?? Glass Surface System ????????????????????????????????????????????????? */
+.glass-surface {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(24px) saturate(190%);
+    -webkit-backdrop-filter: blur(24px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(255,255,255,0.8) inset;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 20px;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.glass-surface:hover {
+    transform: translateY(-6px) translateZ(0);
+    box-shadow: 0 40px 80px -20px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255,255,255,0.9) inset;
+}
+
+[data-theme="dark"] .glass-surface {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.05) inset;
+}
+
+/* ?? Enterprise VIP Button ???????????????????????????????????????????????? */
+.btn-enterprise-vip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #059669, #10b981, #047857);
+    background-size: 200% 100%;
+    color: #fff !important;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px -4px rgba(5, 150, 105, 0.5);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.btn-enterprise-vip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.35) 50%, transparent 70%);
+    transform: translateX(-120%) translateZ(0);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-enterprise-vip:hover::before {
+    transform: translateX(120%) translateZ(0);
+}
+
+.btn-enterprise-vip:hover {
+    transform: translateY(-3px) scale(1.03) translateZ(0);
+    box-shadow: 0 20px 44px -8px rgba(5, 150, 105, 0.65);
+    background-position: 100% 0;
+}
+
+.btn-enterprise-vip:active {
+    transform: translateY(-1px) scale(0.97) translateZ(0);
+}
+
+/* ?? Enterprise Gold Button ??????????????????????????????????????????????? */
+.btn-enterprise-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #f59e0b, #d97706, #b45309);
+    color: #fff !important;
+    border: none;
+    border-radius: 100px;
+    padding: 12px 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px -4px rgba(245, 158, 11, 0.5);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.btn-enterprise-gold:hover {
+    transform: translateY(-3px) scale(1.03) translateZ(0);
+    box-shadow: 0 20px 44px -8px rgba(245, 158, 11, 0.65);
+    color: #fff !important;
+}
+
+/* ?? Luxury Badges ???????????????????????????????????????????????????????? */
+.luxury-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.luxury-badge-blue {
+    background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(99,102,241,0.12));
+    color: #2563eb;
+    border: 1px solid rgba(37,99,235,0.2);
+}
+
+.luxury-badge-gold {
+    background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(217,119,6,0.12));
+    color: #d97706;
+    border: 1px solid rgba(245,158,11,0.2);
+}
+
+.luxury-badge-emerald {
+    background: linear-gradient(135deg, rgba(5,150,105,0.12), rgba(16,185,129,0.12));
+    color: #059669;
+    border: 1px solid rgba(5,150,105,0.2);
+}
+
+.luxury-badge-green {
+    background: linear-gradient(135deg, rgba(22,163,74,0.1), rgba(5,150,105,0.1));
+    color: #16a34a;
+    border: 1px solid rgba(22,163,74,0.2);
+}
+
+.luxury-badge-purple {
+    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(109,40,217,0.1));
+    color: #7c3aed;
+    border: 1px solid rgba(124,58,237,0.2);
+}
+
+.luxury-badge-red {
+    background: linear-gradient(135deg, rgba(220,38,38,0.1), rgba(185,28,28,0.1));
+    color: #dc2626;
+    border: 1px solid rgba(220,38,38,0.2);
+}
+
+/* ?? Stat Card ???????????????????????????????????????????????????????????? */
+.stat-card-enterprise {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.stat-card-enterprise::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--grad-primary);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.stat-card-enterprise:hover {
+    transform: translateY(-6px) translateZ(0);
+    box-shadow: 0 24px 48px -10px rgba(5, 150, 105, 0.15);
+    border-color: rgba(5, 150, 105, 0.25);
+}
+
+.stat-card-enterprise:hover::before { opacity: 1; }
+
+/* ?? Toast Container (managed by JS) ????????????????????????????????????? */
+#toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 360px;
+    pointer-events: none;
+}
+
+#toast-container > * { pointer-events: auto; }
+
+/* ?? Section Title with Gradient Underline ???????????????????????????????? */
+.section-title-enterprise {
+    position: relative;
+    display: inline-block;
+    font-family: 'Inter', 'Roboto', 'Open Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text);
+}
+
+.section-title-enterprise::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, #10b981, #059669, transparent);
+    border-radius: 100px;
+}
+
+/* ?? Image Hover Zoom ????????????????????????????????????????????????????? */
+.img-hover-zoom {
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.img-hover-zoom img {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.img-hover-zoom:hover img {
+    transform: scale(1.06) translateZ(0);
+}
+
+/* ?? Loading Spinner Elegant ??????????????????????????????????????????????? */
+.spinner-enterprise {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(5, 150, 105, 0.15);
+    border-top-color: #059669;
+    border-radius: 50%;
+    animation: spinEnterprise 0.8s linear infinite;
+}
+
+@keyframes spinEnterprise {
+    to { transform: rotate(360deg); }
+}
+
+/* ?? Custom Cursor (Disabled per user request) ????????????????? */
+.custom-cursor-glow,
+.custom-cursor-dot {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* ????????????????????????????????????????????????????????????
+   ACCESSIBILITY ? Focus Ring & Reduced Motion
+   ???????????????????????????????????????????????????????????? */
+:focus-visible {
+    outline: 2px solid var(--color-primary, #059669) !important;
+    outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* ==========================================================================
+   AVATAR HÌNH CHỮ NHẬT CÓ 4 VẾT GẤP NHỎ Ở 4 GÓC (FOLDED RECTANGLE AVATAR)
+   ========================================================================== */
+.avatar-folded-rect-wrapper {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 12px rgba(37, 99, 235, 0.2));
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 100%;
+}
+.avatar-folded-rect-wrapper:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: drop-shadow(0 8px 20px rgba(34, 197, 94, 0.35));
+}
+.avatar-folded-rect {
+    position: relative;
+    width: 110px;
+    height: 140px;
+    max-width: 100%;
+    padding: 3px;
+    background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #22c55e 100%);
+    clip-path: polygon(
+        12px 0%, 
+        calc(100% - 12px) 0%, 
+        100% 12px, 
+        100% calc(100% - 12px), 
+        calc(100% - 12px) 100%, 
+        12px 100%, 
+        0% calc(100% - 12px), 
+        0% 12px
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+    box-sizing: border-box;
+}
+.avatar-folded-rect img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+    background: #0f172a;
+    clip-path: polygon(
+        10px 0%, 
+        calc(100% - 10px) 0%, 
+        100% 10px, 
+        100% calc(100% - 10px), 
+        calc(100% - 10px) 100%, 
+        10px 100%, 
+        0% calc(100% - 10px), 
+        0% 10px
+    );
+    transition: transform 0.35s ease;
+}
+.avatar-folded-rect:hover img {
+    transform: scale(1.08);
+}
+/* 4 Vết gấp nhỏ ở 4 góc hình chữ nhật */
+.avatar-folded-rect::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: 
+        linear-gradient(45deg, #ffffff 0, #ffffff 2.5px, transparent 2.5px) top left / 12px 12px no-repeat,
+        linear-gradient(-45deg, #ffffff 0, #ffffff 2.5px, transparent 2.5px) top right / 12px 12px no-repeat,
+        linear-gradient(-135deg, #ffffff 0, #ffffff 2.5px, transparent 2.5px) bottom right / 12px 12px no-repeat,
+        linear-gradient(135deg, #ffffff 0, #ffffff 2.5px, transparent 2.5px) bottom left / 12px 12px no-repeat;
+    z-index: 3;
+}
+/* 4 Nếp gấp origami phản quang phụ */
+.avatar-folded-rect::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    pointer-events: none;
+    background:
+        linear-gradient(135deg, rgba(255,255,255,0.4) 0%, transparent 12px) top left no-repeat,
+        linear-gradient(-135deg, rgba(255,255,255,0.4) 0%, transparent 12px) top right no-repeat,
+        linear-gradient(45deg, rgba(255,255,255,0.4) 0%, transparent 12px) bottom right no-repeat,
+        linear-gradient(-45deg, rgba(255,255,255,0.4) 0%, transparent 12px) bottom left no-repeat;
+    z-index: 2;
+}
+/* Kích thước SM (82x104px) */
+.avatar-folded-rect.sm {
+    width: 82px !important;
+    height: 104px !important;
+    max-width: 82px !important;
+    max-height: 104px !important;
+    padding: 2.5px;
+    clip-path: polygon(9px 0%, calc(100% - 9px) 0%, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0% calc(100% - 9px), 0% 9px);
+}
+.avatar-folded-rect.sm img {
+    clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+}
+/* Kích thước MD (115x145px) */
+.avatar-folded-rect.md {
+    width: 115px !important;
+    height: 145px !important;
+    max-width: 115px !important;
+    max-height: 145px !important;
+    padding: 3px;
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+}
+.avatar-folded-rect.md img {
+    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0% calc(100% - 10px), 0% 10px);
+}
+/* Kích thước LG (135x172px) */
+.avatar-folded-rect.lg {
+    width: 135px !important;
+    height: 172px !important;
+    max-width: 135px !important;
+    max-height: 172px !important;
+    padding: 3.5px;
+    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0% calc(100% - 14px), 0% 14px);
+}
+.avatar-folded-rect.lg img {
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0% calc(100% - 12px), 0% 12px);
+}
